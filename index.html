@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>奶蛙字体</title>
+  <link rel="icon" type="image/png" href="./assets/mascots/naiwa-laugh.png?v=230" />
+  <link rel="stylesheet" href="./styles.css?v=230" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="wordmark" id="heroWordmark" role="img" aria-label="奶蛙字体">
+          <span class="wm-slot is-loading" data-ch="N" style="--r:0.8965"></span>
+          <span class="wm-slot is-loading" data-ch="A" style="--r:0.9004"></span>
+          <span class="wm-slot is-loading" data-ch="I" style="--r:0.6992"></span>
+          <span class="wm-slot is-loading" data-ch="W" style="--r:0.9805"></span>
+          <span class="wm-slot is-loading" data-ch="A" style="--r:0.9004"></span>
+          <span class="wm-slot is-loading" data-ch="!" style="--r:0.6406"></span>
+        </div>
+        <button class="mascot-btn" id="heroMascotBtn" type="button" aria-label="点击互动">
+          <img
+            src="./assets/mascots/naiwa-laugh.png?v=230"
+            alt="奶蛙"
+            width="30"
+            height="52"
+            class="mascot-img"
+            id="heroMascot"
+            decoding="async"
+          />
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <a
+          class="icon-btn tooltip-end"
+          href="https://github.com/Dc-D666/Naiwa-Font"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="前往 GitHub 仓库"
+          data-tooltip="查看源码"
+        >
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.35 9.35 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z" />
+          </svg>
+        </a>
+
+        <button
+          class="btn-secondary audio-btn"
+          id="bgmToggle"
+          type="button"
+          aria-pressed="false"
+        >
+          <svg class="ico ico-vol-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+          </svg>
+          <svg class="ico ico-vol-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <span id="bgmLabel">开启魔笑</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <section class="playground" aria-label="字体预览">
+      <div class="controls-bar">
+        <div class="controls-left">
+          <select id="modeSel" class="ctrl-select" aria-label="字体版本">
+            <option value="3d">彩色版</option>
+            <option value="mono">单色版</option>
+          </select>
+
+          <select id="bgSel" class="ctrl-select" aria-label="画布底色">
+            <option value="dark">深咖底</option>
+            <option value="cream">暖米底</option>
+            <option value="light">浅灰底</option>
+            <option value="checker">透明底</option>
+          </select>
+
+          <select id="animSel" class="ctrl-select" aria-label="动态效果">
+            <option value="still">静止</option>
+            <option value="shake">抖动</option>
+          </select>
+
+          <label class="ctrl-slider" for="sizeRange">
+            <span class="ctrl-label">字号</span>
+            <input id="sizeRange" type="range" min="40" max="180" value="96" />
+            <span id="sizeVal" class="ctrl-val">96</span>
+          </label>
+
+          <label class="ctrl-slider" for="gapRange">
+            <span class="ctrl-label">字距</span>
+            <input id="gapRange" type="range" min="-16" max="32" value="4" />
+            <span id="gapVal" class="ctrl-val">4</span>
+          </label>
+
+          <label class="ctrl-color" id="monoColorWrap" for="monoColor" hidden>
+            <span class="ctrl-label">颜色</span>
+            <input id="monoColor" type="color" value="#b87600" />
+          </label>
+        </div>
+
+        <div class="controls-right">
+          <div class="menu-wrap" id="downloadMenuWrap">
+            <button
+              class="btn-secondary"
+              id="downloadBtn"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="downloadPopover"
+            >
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+              <span>下载字体</span>
+              <svg class="ico ico-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+
+            <div class="popover" id="downloadPopover" role="menu" aria-label="选择下载版本" hidden>
+              <a
+                class="menu-row tooltip-end"
+                role="menuitem"
+                href="./fonts/NaiwaSoft3D-Symbols.ttf?v=230"
+                download="NaiwaSoft3D-Symbols.ttf"
+                data-label="彩色版"
+                data-tooltip="macOS 与 iOS 显示彩色立体，Windows 自动显示单色"
+              >
+                <span class="menu-row-text">彩色版</span>
+                <svg class="ico menu-row-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" />
+                </svg>
+              </a>
+              <a
+                class="menu-row tooltip-end"
+                role="menuitem"
+                href="./fonts/NaiwaRefMono-Symbols.ttf?v=230"
+                download="NaiwaRefMono-Symbols.ttf"
+                data-label="单色版"
+                data-tooltip="各系统均可正常显示的通用单色字体"
+              >
+                <span class="menu-row-text">单色版</span>
+                <svg class="ico menu-row-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <button class="btn-primary" id="exportPngBtn" type="button">导出图片</button>
+        </div>
+      </div>
+
+      <div id="stage" class="stage dark anim-still">
+        <div
+          id="ce3d"
+          class="ce-editor"
+          contenteditable="true"
+          spellcheck="false"
+          role="textbox"
+          aria-multiline="true"
+          aria-label="预览输入区"
+          data-placeholder="输入文字…"
+        ></div>
+        <textarea
+          id="monoInput"
+          class="mono-editor"
+          spellcheck="false"
+          aria-label="预览输入区"
+          placeholder="输入文字…"
+        ></textarea>
+      </div>
+
+      <div class="stage-foot">
+        <div class="presets" id="presetChips" aria-label="示例文字">
+          <button type="button" class="preset-btn" data-w="NAIWA!">NAIWA!</button>
+          <button type="button" class="preset-btn" data-w="Hello, naiwa!">Hello, naiwa!</button>
+          <button type="button" class="preset-btn" data-w="cafe &amp; fun~">cafe &amp; fun~</button>
+          <button type="button" class="preset-btn" data-w="「2026」￥99">「2026」￥99</button>
+          <button type="button" class="preset-btn" data-w="(yay!)">(yay!)</button>
+        </div>
+
+        <div id="fallbackNote" class="warn-badge" role="status" aria-live="polite" hidden>
+          <svg class="ico ico-warn" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          </svg>
+          <span id="fallbackText"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="specimen" aria-labelledby="specimenHeading">
+      <div class="spec-head">
+        <h2 id="specimenHeading">字形库</h2>
+        <div class="tabs" id="glyphTabs" role="tablist" aria-label="字形分组"></div>
+      </div>
+
+      <div id="glyphGrid" class="glyph-grid" role="tabpanel"></div>
+
+      <div class="grid-more-wrap" id="showMoreWrap" hidden>
+        <button type="button" id="showMoreBtn" class="btn-secondary">显示更多</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>奶蛙字体仅供个人非商业学习交流</p>
+    </div>
+  </footer>
+
+  <audio id="bgm" autoplay loop preload="auto" src="./assets/audio/naiwa-original.wav"></audio>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./glyphs.js?v=230"></script>
+  <script src="./app.js?v=230"></script>
+</body>
+</html>

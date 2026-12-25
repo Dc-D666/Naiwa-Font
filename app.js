@@ -815,7 +815,15 @@ let langInUrl = false;
 let prevMode = "3d";
 let isComposing = false;
 let toastTimer = null;
-const imgCache = new Map();
+const PRELOAD_CACHE = new Map();
+const PRELOAD_INFLIGHT = new Map();
+
+const WAVE1_CHARS = [
+  ..."abcdefghijklmnopqrstuvwxyz",
+  ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  ..."0123456789"
+];
+const WAVE2_CHARS = [..."!?,.:;-()'\"&+=/@#$%~_[]"];
 
 function t() {
   return I18N[state.lang] || I18N["zh-CN"];
@@ -1678,6 +1686,116 @@ bgm.addEventListener("play", () => setBgmUI(true));
 bgm.addEventListener("pause", () => setBgmUI(false));
 
 // ---------------------------------------------------------------------------
+// Tiered background sticker & font preloading (same cache partition as CSS)
+// ---------------------------------------------------------------------------
+
+function preloadGlyph(ch) {
+  const meta = META_MAP[ch];
+  if (!meta) return Promise.resolve(null);
+
+  const existing = PRELOAD_CACHE.get(ch);
+  if (existing && existing.complete && existing.naturalWidth > 0) {
+    return Promise.resolve(existing);
+  }
+  if (PRELOAD_INFLIGHT.has(ch)) {
+    return PRELOAD_INFLIGHT.get(ch);
+  }
+
+  const p = new Promise(resolve => {
+    const img = new Image();
+    img.decoding = "async";
+    let settled = false;
+
+    const finish = ok => {
+      if (settled) return;
+      settled = true;
+      PRELOAD_INFLIGHT.delete(ch);
+      if (!ok) {
+        resolve(null);
+        return;
+      }
+      PRELOAD_CACHE.set(ch, img);
+      if (typeof img.decode === "function") {
+        img.decode().catch(() => {}).finally(() => resolve(img));
+      } else {
+        resolve(img);
+      }
+    };
+
+    img.addEventListener("load", () => finish(true), { once: true });
+    img.addEventListener("error", () => finish(false), { once: true });
+    img.src = meta.url;
+
+    if (img.complete && img.naturalWidth > 0) {
+      finish(true);
+    }
+  });
+
+  PRELOAD_INFLIGHT.set(ch, p);
+  return p;
+}
+
+function scheduleIdle(fn, timeout = 1200) {
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(fn, { timeout });
+  } else {
+    window.setTimeout(fn, 120);
+  }
+}
+
+function runPreloadQueue(chars, concurrency) {
+  const list = chars.filter(ch => SUPPORTED.has(ch));
+  let cursor = 0;
+  const workers = Array.from(
+    { length: Math.min(concurrency, list.length) },
+    async () => {
+      while (cursor < list.length) {
+        const ch = list[cursor++];
+        await preloadGlyph(ch);
+      }
+    }
+  );
+  return Promise.all(workers);
+}
+
+function startBackgroundPreload() {
+  const kickoff = () => {
+    window.setTimeout(() => {
+      if (document.fonts && typeof document.fonts.load === "function") {
+        document.fonts.load('96px "NaiwaMono"').catch(() => {});
+      }
+
+      runPreloadQueue(WAVE1_CHARS, 6).then(() => {
+        const saveData = Boolean(
+          navigator.connection && navigator.connection.saveData
+        );
+        if (saveData) return;
+
+        const queue = WAVE2_CHARS.filter(ch => SUPPORTED.has(ch));
+        let cursor = 0;
+        const stepWave2 = () => {
+          const batch = queue.slice(cursor, cursor + 3);
+          cursor += batch.length;
+          if (!batch.length) return;
+          Promise.all(batch.map(preloadGlyph)).then(() => {
+            if (cursor < queue.length) {
+              scheduleIdle(stepWave2, 1500);
+            }
+          });
+        };
+        scheduleIdle(stepWave2, 1500);
+      });
+    }, 200);
+  };
+
+  if (document.readyState === "complete") {
+    kickoff();
+  } else {
+    window.addEventListener("load", kickoff, { once: true });
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Export 2x transparent multi-line image
 // ---------------------------------------------------------------------------
 
@@ -1689,22 +1807,6 @@ function safeFileSlug(s) {
       .replace(/-+/g, "-")
       .replace(/^-|-$/g, "") || "naiwa"
   ).slice(0, 32);
-}
-
-function loadImg(src) {
-  if (imgCache.has(src)) return imgCache.get(src);
-  const p = new Promise((resolve, reject) => {
-    const i = new Image();
-    i.crossOrigin = "anonymous";
-    i.onload = () => resolve(i);
-    i.onerror = err => {
-      imgCache.delete(src);
-      reject(err);
-    };
-    i.src = src;
-  });
-  imgCache.set(src, p);
-  return p;
 }
 
 function triggerDownload(cv, name) {
@@ -1768,7 +1870,8 @@ exportPngBtn.addEventListener("click", async () => {
         items.push({ space: sw });
         w += sw + gap;
       } else if (META_MAP[ch]) {
-        const im = await loadImg(META_MAP[ch].url);
+        const im = await preloadGlyph(ch);
+        if (!im) continue;
         const iw = Math.round(im.naturalWidth * (sz / im.naturalHeight));
         items.push({ im, w: iw });
         w += iw + gap;
@@ -1827,3 +1930,4 @@ if (document.fonts && document.fonts.ready) {
   });
 }
 tryAutoPlay();
+startBackgroundPreload();

@@ -9,17 +9,16 @@ const META_MAP = Object.fromEntries(
 const SUPPORTED = new Set(GLYPHS.map(it => it.ch));
 
 const I18N = {
-  zh: {
+  "zh-CN": {
     htmlLang: "zh-CN",
+    nativeName: "简体中文",
     title: "奶蛙字体",
     wordmarkAria: "奶蛙字体",
     mascotAria: "点击互动",
     mascotAlt: "奶蛙",
     githubAria: "前往 GitHub 仓库",
     githubTooltip: "查看源码",
-    langLabel: "English",
-    langAria: "切换为英文",
-    langTooltip: "切换界面语言",
+    langMenuAria: "选择语言",
     musicLabel: "音乐",
     musicPlay: "开启音乐",
     musicMute: "关闭音乐",
@@ -43,15 +42,22 @@ const I18N = {
     downloadBtn: "下载字体",
     downloadMenuAria: "选择下载版本",
     dlColorLabel: "彩色版",
-    dlColorTip: "macOS 与 iOS 显示彩色立体，Windows 自动显示单色",
     dlMonoLabel: "单色版",
-    dlMonoTip: "各系统均可正常显示的通用单色字体",
     exportBtn: "导出图片",
     editorAria: "预览输入区",
     editorPlaceholder: "输入文字…",
-    randomBtn: "随机",
+    randomBtn: "随机文案",
     randomTip: "随机填入示例文字",
     fallbackPrefix: "暂未收录：",
+    compatHeading: "可用范围",
+    compatColSystem: "系统",
+    compatColColor: "彩色版",
+    compatColMono: "单色版",
+    compatYes: "支持",
+    compatNo: "不支持",
+    winVersionTip: "Windows 10、Windows 11",
+    winColorNoTip: "彩色版在 Windows 中会自动回退为单色显示",
+    androidColorNoTip: "彩色版在 Android 中会自动回退为单色显示",
     footerText: "奶蛙字体仅供个人非商业学习交流",
     toastDownloading: label => `正在下载${label}`,
     toastAudioRetry: "音频未能播放，请再试一次",
@@ -60,17 +66,73 @@ const I18N = {
     toastExportColor: "已导出彩色版图片",
     toastExportMono: "已导出单色版图片"
   },
+  "zh-TW": {
+    htmlLang: "zh-Hant",
+    nativeName: "繁體中文",
+    title: "奶蛙字體",
+    wordmarkAria: "奶蛙字體",
+    mascotAria: "點擊互動",
+    mascotAlt: "奶蛙",
+    githubAria: "前往 GitHub 儲存庫",
+    githubTooltip: "檢視原始碼",
+    langMenuAria: "選擇語言",
+    musicLabel: "音樂",
+    musicPlay: "開啟音樂",
+    musicMute: "關閉音樂",
+    playgroundAria: "字體預覽",
+    settingsBtn: "設定",
+    settingsAria: "樣式設定",
+    modeAria: "字體版本",
+    modeColor: "彩色版",
+    modeMono: "單色版",
+    bgAria: "畫布底色",
+    bgDark: "深咖底",
+    bgCream: "暖米底",
+    bgLight: "淺灰底",
+    bgChecker: "透明底",
+    animAria: "動態效果",
+    animStill: "靜止",
+    animShake: "抖動",
+    sizeLabel: "字級",
+    gapLabel: "字距",
+    colorLabel: "顏色",
+    downloadBtn: "下載字體",
+    downloadMenuAria: "選擇下載版本",
+    dlColorLabel: "彩色版",
+    dlMonoLabel: "單色版",
+    exportBtn: "匯出圖片",
+    editorAria: "預覽輸入區",
+    editorPlaceholder: "輸入文字…",
+    randomBtn: "隨機文案",
+    randomTip: "隨機填入範例文字",
+    fallbackPrefix: "暫未收錄：",
+    compatHeading: "適用範圍",
+    compatColSystem: "系統",
+    compatColColor: "彩色版",
+    compatColMono: "單色版",
+    compatYes: "支援",
+    compatNo: "不支援",
+    winVersionTip: "Windows 10、Windows 11",
+    winColorNoTip: "彩色版在 Windows 中會自動回退為單色顯示",
+    androidColorNoTip: "彩色版在 Android 中會自動回退為單色顯示",
+    footerText: "奶蛙字體僅供個人非商業學習交流",
+    toastDownloading: label => `正在下載${label}`,
+    toastAudioRetry: "音訊未能播放，請再試一次",
+    toastEmptyExport: "請先輸入文字",
+    toastNoGlyphsExport: "目前文字暫未收錄，無法匯出",
+    toastExportColor: "已匯出彩色版圖片",
+    toastExportMono: "已匯出單色版圖片"
+  },
   en: {
     htmlLang: "en",
+    nativeName: "English",
     title: "Naiwa Font",
     wordmarkAria: "Naiwa Font",
     mascotAria: "Tap mascot",
     mascotAlt: "Naiwa",
     githubAria: "Open GitHub repository",
     githubTooltip: "View source",
-    langLabel: "中文",
-    langAria: "Switch to Chinese",
-    langTooltip: "Switch language",
+    langMenuAria: "Choose language",
     musicLabel: "Music",
     musicPlay: "Play music",
     musicMute: "Mute music",
@@ -94,15 +156,22 @@ const I18N = {
     downloadBtn: "Download",
     downloadMenuAria: "Choose font edition",
     dlColorLabel: "Color",
-    dlColorTip: "Shows color on macOS and iOS, falls back to monochrome on Windows",
     dlMonoLabel: "Monochrome",
-    dlMonoTip: "Standard monochrome font compatible across all systems",
     exportBtn: "Export image",
     editorAria: "Preview editor",
     editorPlaceholder: "Type here…",
-    randomBtn: "Random",
+    randomBtn: "Random text",
     randomTip: "Insert random sample",
     fallbackPrefix: "Unsupported: ",
+    compatHeading: "Compatibility",
+    compatColSystem: "System",
+    compatColColor: "Color",
+    compatColMono: "Monochrome",
+    compatYes: "Supported",
+    compatNo: "Unsupported",
+    winVersionTip: "Windows 10 and Windows 11",
+    winColorNoTip: "Displays monochrome outlines on Windows instead of color",
+    androidColorNoTip: "Displays monochrome outlines on Android instead of color",
     footerText: "Naiwa Font is for personal non-commercial use",
     toastDownloading: label => `Downloading ${label}`,
     toastAudioRetry: "Could not play audio, please try again",
@@ -110,6 +179,177 @@ const I18N = {
     toastNoGlyphsExport: "Current characters are not supported for export",
     toastExportColor: "Exported color image",
     toastExportMono: "Exported monochrome image"
+  },
+  ja: {
+    htmlLang: "ja",
+    nativeName: "日本語",
+    title: "ナイワフォント",
+    wordmarkAria: "ナイワフォント",
+    mascotAria: "マスコットをタップ",
+    mascotAlt: "ナイワ",
+    githubAria: "GitHub リポジトリを開く",
+    githubTooltip: "ソースを見る",
+    langMenuAria: "言語を選択",
+    musicLabel: "音楽",
+    musicPlay: "音楽を再生",
+    musicMute: "音楽を停止",
+    playgroundAria: "フォントプレビュー",
+    settingsBtn: "設定",
+    settingsAria: "表示設定",
+    modeAria: "フォント種類",
+    modeColor: "カラー",
+    modeMono: "単色",
+    bgAria: "背景色",
+    bgDark: "ダーク",
+    bgCream: "クリーム",
+    bgLight: "ライト",
+    bgChecker: "透明",
+    animAria: "動き",
+    animStill: "静止",
+    animShake: "揺れ",
+    sizeLabel: "サイズ",
+    gapLabel: "字間",
+    colorLabel: "色",
+    downloadBtn: "ダウンロード",
+    downloadMenuAria: "フォント形式を選択",
+    dlColorLabel: "カラー",
+    dlMonoLabel: "単色",
+    exportBtn: "画像を保存",
+    editorAria: "プレビュー入力欄",
+    editorPlaceholder: "文字を入力…",
+    randomBtn: "ランダム文",
+    randomTip: "サンプル文字をランダムに入力",
+    fallbackPrefix: "未収録：",
+    compatHeading: "対応環境",
+    compatColSystem: "システム",
+    compatColColor: "カラー",
+    compatColMono: "単色",
+    compatYes: "対応",
+    compatNo: "非対応",
+    winVersionTip: "Windows 10 および Windows 11",
+    winColorNoTip: "Windows ではカラーではなく単色で表示されます",
+    androidColorNoTip: "Android ではカラーではなく単色で表示されます",
+    footerText: "個人での非商用利用に限ります",
+    toastDownloading: label => `${label}をダウンロード中`,
+    toastAudioRetry: "音声を再生できませんでした",
+    toastEmptyExport: "先に文字を入力してください",
+    toastNoGlyphsExport: "書き出し可能な文字がありません",
+    toastExportColor: "カラー画像を保存しました",
+    toastExportMono: "単色画像を保存しました"
+  },
+  ko: {
+    htmlLang: "ko",
+    nativeName: "한국어",
+    title: "나이와 폰트",
+    wordmarkAria: "나이와 폰트",
+    mascotAria: "마스코트 누르기",
+    mascotAlt: "나이와",
+    githubAria: "GitHub 저장소 열기",
+    githubTooltip: "소스 보기",
+    langMenuAria: "언어 선택",
+    musicLabel: "음악",
+    musicPlay: "음악 재생",
+    musicMute: "음악 끄기",
+    playgroundAria: "폰트 미리보기",
+    settingsBtn: "설정",
+    settingsAria: "스타일 설정",
+    modeAria: "폰트 버전",
+    modeColor: "컬러",
+    modeMono: "단색",
+    bgAria: "배경색",
+    bgDark: "다크",
+    bgCream: "크림",
+    bgLight: "라이트",
+    bgChecker: "투명",
+    animAria: "움직임",
+    animStill: "정지",
+    animShake: "흔들림",
+    sizeLabel: "크기",
+    gapLabel: "자간",
+    colorLabel: "색상",
+    downloadBtn: "다운로드",
+    downloadMenuAria: "폰트 버전 선택",
+    dlColorLabel: "컬러",
+    dlMonoLabel: "단색",
+    exportBtn: "이미지 저장",
+    editorAria: "미리보기 입력창",
+    editorPlaceholder: "문구를 입력하세요…",
+    randomBtn: "랜덤 문구",
+    randomTip: "예시 문구를 무작위로 입력",
+    fallbackPrefix: "미지원 문자: ",
+    compatHeading: "지원 환경",
+    compatColSystem: "시스템",
+    compatColColor: "컬러",
+    compatColMono: "단색",
+    compatYes: "지원",
+    compatNo: "미지원",
+    winVersionTip: "Windows 10 및 Windows 11",
+    winColorNoTip: "Windows에서는 컬러 대신 단색으로 표시됩니다",
+    androidColorNoTip: "Android에서는 컬러 대신 단색으로 표시됩니다",
+    footerText: "개인 비상업적 용도로만 사용할 수 있습니다",
+    toastDownloading: label => `${label} 다운로드 중`,
+    toastAudioRetry: "오디오를 재생하지 못했습니다",
+    toastEmptyExport: "먼저 문구를 입력해 주세요",
+    toastNoGlyphsExport: "내보낼 수 있는 글자가 없습니다",
+    toastExportColor: "컬러 이미지를 저장했습니다",
+    toastExportMono: "단색 이미지를 저장했습니다"
+  },
+  es: {
+    htmlLang: "es",
+    nativeName: "Español",
+    title: "Fuente Naiwa",
+    wordmarkAria: "Fuente Naiwa",
+    mascotAria: "Tocar mascota",
+    mascotAlt: "Naiwa",
+    githubAria: "Abrir repositorio en GitHub",
+    githubTooltip: "Ver código",
+    langMenuAria: "Elegir idioma",
+    musicLabel: "Música",
+    musicPlay: "Reproducir música",
+    musicMute: "Silenciar música",
+    playgroundAria: "Vista previa de fuente",
+    settingsBtn: "Ajustes",
+    settingsAria: "Ajustes de estilo",
+    modeAria: "Versión de fuente",
+    modeColor: "Color",
+    modeMono: "Monocromo",
+    bgAria: "Fondo del lienzo",
+    bgDark: "Oscuro",
+    bgCream: "Crema",
+    bgLight: "Claro",
+    bgChecker: "Transparente",
+    animAria: "Movimiento",
+    animStill: "Fijo",
+    animShake: "Vibrar",
+    sizeLabel: "Tamaño",
+    gapLabel: "Espacio",
+    colorLabel: "Color",
+    downloadBtn: "Descargar",
+    downloadMenuAria: "Elegir versión de fuente",
+    dlColorLabel: "Color",
+    dlMonoLabel: "Monocromo",
+    exportBtn: "Exportar imagen",
+    editorAria: "Editor de vista previa",
+    editorPlaceholder: "Escribe aquí…",
+    randomBtn: "Texto aleatorio",
+    randomTip: "Insertar ejemplo aleatorio",
+    fallbackPrefix: "No compatible: ",
+    compatHeading: "Compatibilidad",
+    compatColSystem: "Sistema",
+    compatColColor: "Color",
+    compatColMono: "Monocromo",
+    compatYes: "Compatible",
+    compatNo: "No compatible",
+    winVersionTip: "Windows 10 y Windows 11",
+    winColorNoTip: "En Windows se muestra en monocromo en lugar de color",
+    androidColorNoTip: "En Android se muestra en monocromo en lugar de color",
+    footerText: "Fuente Naiwa es solo para uso personal no comercial",
+    toastDownloading: label => `Descargando ${label}`,
+    toastAudioRetry: "No se pudo reproducir el audio, inténtalo de nuevo",
+    toastEmptyExport: "Escribe algo de texto primero",
+    toastNoGlyphsExport: "Los caracteres actuales no se pueden exportar",
+    toastExportColor: "Imagen en color exportada",
+    toastExportMono: "Imagen monocroma exportada"
   }
 };
 
@@ -137,7 +377,6 @@ const DEFAULTS = {
   color: "#b87600"
 };
 
-const VALID_LANGS = new Set(["zh", "en"]);
 const VALID_MODES = new Set(["3d", "mono"]);
 const VALID_BGS = new Set(["dark", "cream", "light", "checker"]);
 const VALID_ANIMS = new Set(["still", "shake"]);
@@ -169,8 +408,10 @@ const heroWordmark = document.getElementById("heroWordmark");
 const heroMascotBtn = document.getElementById("heroMascotBtn");
 const heroMascot = document.getElementById("heroMascot");
 const githubLink = document.getElementById("githubLink");
-const langToggle = document.getElementById("langToggle");
-const langLabel = document.getElementById("langLabel");
+const langMenuWrap = document.getElementById("langMenuWrap");
+const langBtn = document.getElementById("langBtn");
+const langBtnLabel = document.getElementById("langBtnLabel");
+const langPopover = document.getElementById("langPopover");
 const footerText = document.getElementById("footerText");
 const toast = document.getElementById("toast");
 
@@ -178,9 +419,7 @@ const downloadMenuWrap = document.getElementById("downloadMenuWrap");
 const downloadBtn = document.getElementById("downloadBtn");
 const downloadBtnLabel = document.getElementById("downloadBtnLabel");
 const downloadPopover = document.getElementById("downloadPopover");
-const dlColorRow = document.getElementById("dlColorRow");
 const dlColorText = document.getElementById("dlColorText");
-const dlMonoRow = document.getElementById("dlMonoRow");
 const dlMonoText = document.getElementById("dlMonoText");
 const exportPngBtn = document.getElementById("exportPngBtn");
 
@@ -196,11 +435,19 @@ const sizeLabel = document.getElementById("sizeLabel");
 const gapLabel = document.getElementById("gapLabel");
 const colorLabel = document.getElementById("colorLabel");
 
+const compatHeading = document.getElementById("compatHeading");
+const compatColSystem = document.getElementById("compatColSystem");
+const compatColColor = document.getElementById("compatColColor");
+const compatColMono = document.getElementById("compatColMono");
+const winPlatformTip = document.getElementById("winPlatformTip");
+const winColorNoCell = document.getElementById("winColorNoCell");
+const androidColorNoCell = document.getElementById("androidColorNoCell");
+
 const bgm = document.getElementById("bgm");
 const bgmToggle = document.getElementById("bgmToggle");
 const bgmLabel = document.getElementById("bgmLabel");
 
-const state = { lang: "zh", ...DEFAULTS };
+const state = { lang: "zh-CN", ...DEFAULTS };
 let langInUrl = false;
 let prevMode = "3d";
 let isComposing = false;
@@ -208,7 +455,7 @@ let toastTimer = null;
 const imgCache = new Map();
 
 function t() {
-  return I18N[state.lang] || I18N.zh;
+  return I18N[state.lang] || I18N["zh-CN"];
 }
 
 function showToast(msg) {
@@ -219,25 +466,41 @@ function showToast(msg) {
 }
 
 // ---------------------------------------------------------------------------
-// Language detection, switching & localization
+// 6-language detection, dropdown menu & localization
 // ---------------------------------------------------------------------------
+
+function normalizeLangTag(raw) {
+  if (typeof raw !== "string") return null;
+  const tag = raw.trim().toLowerCase().replace(/_/g, "-");
+  if (!tag) return null;
+  if (tag === "zh" || tag === "zh-cn" || tag === "zh-sg" || tag.startsWith("zh-hans")) {
+    return "zh-CN";
+  }
+  if (tag === "zh-tw" || tag === "zh-hk" || tag === "zh-mo" || tag.startsWith("zh-hant")) {
+    return "zh-TW";
+  }
+  if (tag.startsWith("zh")) return "zh-CN";
+  if (tag === "ja" || tag.startsWith("ja-")) return "ja";
+  if (tag === "ko" || tag.startsWith("ko-")) return "ko";
+  if (tag === "es" || tag.startsWith("es-")) return "es";
+  if (tag === "en" || tag.startsWith("en-")) return "en";
+  return null;
+}
 
 function detectSystemLang() {
   const candidates = Array.isArray(navigator.languages) && navigator.languages.length
     ? navigator.languages
     : [navigator.language || ""];
   for (const entry of candidates) {
-    if (typeof entry === "string" && entry.trim()) {
-      return entry.toLowerCase().startsWith("zh") ? "zh" : "en";
-    }
+    const matched = normalizeLangTag(entry);
+    if (matched) return matched;
   }
-  return "zh";
+  return "en";
 }
 
 function readSavedLang() {
   try {
-    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
-    return saved && VALID_LANGS.has(saved) ? saved : null;
+    return normalizeLangTag(window.localStorage.getItem(LANG_STORAGE_KEY));
   } catch {
     return null;
   }
@@ -261,9 +524,12 @@ function applyLanguageUI() {
   githubLink.setAttribute("aria-label", dict.githubAria);
   githubLink.setAttribute("data-tooltip", dict.githubTooltip);
 
-  langLabel.textContent = dict.langLabel;
-  langToggle.setAttribute("aria-label", dict.langAria);
-  langToggle.setAttribute("data-tooltip", dict.langTooltip);
+  langBtnLabel.textContent = dict.nativeName;
+  langBtn.setAttribute("aria-label", dict.langMenuAria);
+  langPopover.setAttribute("aria-label", dict.langMenuAria);
+  langPopover.querySelectorAll(".lang-row").forEach(row => {
+    row.setAttribute("aria-checked", row.dataset.lang === state.lang ? "true" : "false");
+  });
 
   bgmLabel.textContent = dict.musicLabel;
   updateBgmTooltip(!bgm.paused);
@@ -293,9 +559,7 @@ function applyLanguageUI() {
   downloadBtnLabel.textContent = dict.downloadBtn;
   downloadPopover.setAttribute("aria-label", dict.downloadMenuAria);
   dlColorText.textContent = dict.dlColorLabel;
-  dlColorRow.setAttribute("data-tooltip", dict.dlColorTip);
   dlMonoText.textContent = dict.dlMonoLabel;
-  dlMonoRow.setAttribute("data-tooltip", dict.dlMonoTip);
 
   exportPngBtn.textContent = dict.exportBtn;
 
@@ -307,17 +571,23 @@ function applyLanguageUI() {
   randomBtnLabel.textContent = dict.randomBtn;
   randomBtn.setAttribute("data-tooltip", dict.randomTip);
 
+  compatHeading.textContent = dict.compatHeading;
+  compatColSystem.textContent = dict.compatColSystem;
+  compatColColor.textContent = dict.compatColColor;
+  compatColMono.textContent = dict.compatColMono;
+  document.querySelectorAll(".compat-yes-text").forEach(el => {
+    el.textContent = dict.compatYes;
+  });
+  document.querySelectorAll(".compat-no-text").forEach(el => {
+    el.textContent = dict.compatNo;
+  });
+  winPlatformTip.setAttribute("data-tooltip", dict.winVersionTip);
+  winColorNoCell.setAttribute("data-tooltip", dict.winColorNoTip);
+  androidColorNoCell.setAttribute("data-tooltip", dict.androidColorNoTip);
+
   footerText.textContent = dict.footerText;
   updateFallbackNote(getPlainText());
 }
-
-langToggle.addEventListener("click", () => {
-  state.lang = state.lang === "zh" ? "en" : "zh";
-  langInUrl = true;
-  saveLangPreference(state.lang);
-  applyLanguageUI();
-  syncStateToUrl();
-});
 
 // ---------------------------------------------------------------------------
 // Unified skeleton wordmark reveal (zero layout shift)
@@ -374,9 +644,9 @@ function normalizeHexColor(val, fallback) {
 function readStateFromUrl() {
   const params = new URLSearchParams(window.location.search);
 
-  const rawLang = (params.get("lang") || "").trim().toLowerCase();
-  if (VALID_LANGS.has(rawLang)) {
-    state.lang = rawLang;
+  const urlLang = normalizeLangTag(params.get("lang"));
+  if (urlLang) {
+    state.lang = urlLang;
     langInUrl = true;
   } else {
     state.lang = readSavedLang() || detectSystemLang();
@@ -765,12 +1035,18 @@ randomBtn.addEventListener("click", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Mobile Settings dropdown & Download Popover (single-level, mutually exclusive)
+// Single-level menus: Settings (desktop horizontal / mobile dropdown),
+// Language popover, Download popover (mutually exclusive)
 // ---------------------------------------------------------------------------
 
 function setSettingsOpen(open) {
   controlsPanel.classList.toggle("is-open", open);
   settingsBtn.setAttribute("aria-expanded", open ? "true" : "false");
+}
+
+function setLangMenuOpen(open) {
+  langPopover.hidden = !open;
+  langBtn.setAttribute("aria-expanded", open ? "true" : "false");
 }
 
 function setDownloadMenuOpen(open) {
@@ -781,14 +1057,48 @@ function setDownloadMenuOpen(open) {
 settingsBtn.addEventListener("click", e => {
   e.stopPropagation();
   const nextOpen = !controlsPanel.classList.contains("is-open");
-  if (nextOpen) setDownloadMenuOpen(false);
+  if (nextOpen) {
+    setDownloadMenuOpen(false);
+    setLangMenuOpen(false);
+  }
   setSettingsOpen(nextOpen);
+});
+
+langBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  const nextOpen = langPopover.hidden;
+  if (nextOpen) {
+    setDownloadMenuOpen(false);
+    setSettingsOpen(false);
+  }
+  setLangMenuOpen(nextOpen);
+});
+
+langPopover.querySelectorAll(".lang-row").forEach(row => {
+  row.addEventListener("click", () => {
+    const nextLang = normalizeLangTag(row.dataset.lang);
+    if (nextLang && nextLang !== state.lang) {
+      state.lang = nextLang;
+      langInUrl = true;
+      saveLangPreference(state.lang);
+      applyLanguageUI();
+      syncStateToUrl();
+    } else if (nextLang) {
+      langInUrl = true;
+      saveLangPreference(state.lang);
+      syncStateToUrl();
+    }
+    setLangMenuOpen(false);
+  });
 });
 
 downloadBtn.addEventListener("click", e => {
   e.stopPropagation();
   const nextOpen = downloadPopover.hidden;
-  if (nextOpen) setSettingsOpen(false);
+  if (nextOpen) {
+    setLangMenuOpen(false);
+    setSettingsOpen(false);
+  }
   setDownloadMenuOpen(nextOpen);
 });
 
@@ -802,10 +1112,14 @@ downloadPopover.querySelectorAll(".menu-row").forEach(row => {
 });
 
 document.addEventListener("click", e => {
+  if (!langPopover.hidden && !langMenuWrap.contains(e.target)) {
+    setLangMenuOpen(false);
+  }
   if (!downloadPopover.hidden && !downloadMenuWrap.contains(e.target)) {
     setDownloadMenuOpen(false);
   }
   if (
+    MOBILE_MQ.matches &&
     controlsPanel.classList.contains("is-open") &&
     !controlsPanel.contains(e.target) &&
     !settingsBtn.contains(e.target)
@@ -816,6 +1130,12 @@ document.addEventListener("click", e => {
 
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
+    if (!langPopover.hidden) {
+      e.preventDefault();
+      setLangMenuOpen(false);
+      langBtn.focus();
+      return;
+    }
     if (!downloadPopover.hidden) {
       e.preventDefault();
       setDownloadMenuOpen(false);
@@ -830,8 +1150,13 @@ document.addEventListener("keydown", e => {
     }
   }
 
-  if (!downloadPopover.hidden && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
-    const items = [...downloadPopover.querySelectorAll(".menu-row")];
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    let activePopover = null;
+    if (!langPopover.hidden) activePopover = langPopover;
+    else if (!downloadPopover.hidden) activePopover = downloadPopover;
+    if (!activePopover) return;
+
+    const items = [...activePopover.querySelectorAll(".menu-row")];
     if (!items.length) return;
     e.preventDefault();
     const idx = items.indexOf(document.activeElement);
@@ -844,9 +1169,6 @@ document.addEventListener("keydown", e => {
 });
 
 window.addEventListener("resize", () => {
-  if (!MOBILE_MQ.matches && controlsPanel.classList.contains("is-open")) {
-    setSettingsOpen(false);
-  }
   if (state.mode === "mono") resizeMonoInput();
 });
 

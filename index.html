@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>奶蛙字体</title>
   <link rel="icon" type="image/png" href="./assets/mascots/naiwa-laugh.png?v=230" />
-  <link rel="stylesheet" href="./styles.css?v=230" />
+  <link rel="stylesheet" href="./styles.css?v=231" />
 </head>
 <body>
   <header class="site-header">
@@ -34,7 +34,8 @@
 
       <div class="header-actions">
         <a
-          class="icon-btn tooltip-end"
+          class="icon-btn"
+          id="githubLink"
           href="https://github.com/Dc-D666/Naiwa-Font"
           target="_blank"
           rel="noopener noreferrer"
@@ -47,10 +48,26 @@
         </a>
 
         <button
-          class="btn-secondary audio-btn"
+          class="btn-secondary lang-btn"
+          id="langToggle"
+          type="button"
+          aria-label="切换为英文"
+          data-tooltip="切换界面语言"
+        >
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18" />
+          </svg>
+          <span id="langLabel">English</span>
+        </button>
+
+        <button
+          class="btn-secondary audio-btn tooltip-end"
           id="bgmToggle"
           type="button"
           aria-pressed="false"
+          aria-label="开启音乐"
+          data-tooltip="开启音乐"
         >
           <svg class="ico ico-vol-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
@@ -58,47 +75,67 @@
           <svg class="ico ico-vol-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
           </svg>
-          <span id="bgmLabel">开启魔笑</span>
+          <span id="bgmLabel">音乐</span>
         </button>
       </div>
     </div>
   </header>
 
   <main class="container main-stack">
-    <section class="playground" aria-label="字体预览">
-      <div class="controls-bar">
-        <div class="controls-left">
+    <section class="playground" id="playgroundSection" aria-label="字体预览">
+      <div class="controls-bar" id="controlsBar">
+        <div class="controls-mobile-bar">
+          <button
+            class="btn-secondary settings-btn"
+            id="settingsBtn"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="controlsPanel"
+            aria-label="样式设置"
+          >
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" />
+            </svg>
+            <span id="settingsBtnLabel">设置</span>
+            <svg class="ico ico-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="controls-left" id="controlsPanel">
           <select id="modeSel" class="ctrl-select" aria-label="字体版本">
-            <option value="3d">彩色版</option>
-            <option value="mono">单色版</option>
+            <option value="3d" id="optModeColor">彩色版</option>
+            <option value="mono" id="optModeMono">单色版</option>
           </select>
 
           <select id="bgSel" class="ctrl-select" aria-label="画布底色">
-            <option value="dark">深咖底</option>
-            <option value="cream">暖米底</option>
-            <option value="light">浅灰底</option>
-            <option value="checker">透明底</option>
+            <option value="dark" id="optBgDark">深咖底</option>
+            <option value="cream" id="optBgCream">暖米底</option>
+            <option value="light" id="optBgLight">浅灰底</option>
+            <option value="checker" id="optBgChecker">透明底</option>
           </select>
 
           <select id="animSel" class="ctrl-select" aria-label="动态效果">
-            <option value="still">静止</option>
-            <option value="shake">抖动</option>
+            <option value="still" id="optAnimStill">静止</option>
+            <option value="shake" id="optAnimShake">抖动</option>
           </select>
 
           <label class="ctrl-slider" for="sizeRange">
-            <span class="ctrl-label">字号</span>
+            <span class="ctrl-label" id="sizeLabel">字号</span>
             <input id="sizeRange" type="range" min="40" max="180" value="96" />
             <span id="sizeVal" class="ctrl-val">96</span>
           </label>
 
           <label class="ctrl-slider" for="gapRange">
-            <span class="ctrl-label">字距</span>
+            <span class="ctrl-label" id="gapLabel">字距</span>
             <input id="gapRange" type="range" min="-16" max="32" value="4" />
             <span id="gapVal" class="ctrl-val">4</span>
           </label>
 
           <label class="ctrl-color" id="monoColorWrap" for="monoColor" hidden>
-            <span class="ctrl-label">颜色</span>
+            <span class="ctrl-label" id="colorLabel">颜色</span>
             <input id="monoColor" type="color" value="#b87600" />
           </label>
         </div>
@@ -116,7 +153,7 @@
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
               </svg>
-              <span>下载字体</span>
+              <span id="downloadBtnLabel">下载字体</span>
               <svg class="ico ico-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
               </svg>
@@ -125,26 +162,28 @@
             <div class="popover" id="downloadPopover" role="menu" aria-label="选择下载版本" hidden>
               <a
                 class="menu-row tooltip-end"
+                id="dlColorRow"
                 role="menuitem"
                 href="./fonts/NaiwaSoft3D-Symbols.ttf?v=230"
                 download="NaiwaSoft3D-Symbols.ttf"
-                data-label="彩色版"
+                data-edition="color"
                 data-tooltip="macOS 与 iOS 显示彩色立体，Windows 自动显示单色"
               >
-                <span class="menu-row-text">彩色版</span>
+                <span class="menu-row-text" id="dlColorText">彩色版</span>
                 <svg class="ico menu-row-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" />
                 </svg>
               </a>
               <a
                 class="menu-row tooltip-end"
+                id="dlMonoRow"
                 role="menuitem"
                 href="./fonts/NaiwaRefMono-Symbols.ttf?v=230"
                 download="NaiwaRefMono-Symbols.ttf"
-                data-label="单色版"
+                data-edition="mono"
                 data-tooltip="各系统均可正常显示的通用单色字体"
               >
-                <span class="menu-row-text">单色版</span>
+                <span class="menu-row-text" id="dlMonoText">单色版</span>
                 <svg class="ico menu-row-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" />
                 </svg>
@@ -177,13 +216,17 @@
       </div>
 
       <div class="stage-foot">
-        <div class="presets" id="presetChips" aria-label="示例文字">
-          <button type="button" class="preset-btn" data-w="NAIWA!">NAIWA!</button>
-          <button type="button" class="preset-btn" data-w="Hello, naiwa!">Hello, naiwa!</button>
-          <button type="button" class="preset-btn" data-w="cafe &amp; fun~">cafe &amp; fun~</button>
-          <button type="button" class="preset-btn" data-w="「2026」￥99">「2026」￥99</button>
-          <button type="button" class="preset-btn" data-w="(yay!)">(yay!)</button>
-        </div>
+        <button
+          type="button"
+          class="btn-secondary random-btn tooltip-start"
+          id="randomBtn"
+          data-tooltip="随机填入示例文字"
+        >
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+          </svg>
+          <span id="randomBtnLabel">随机</span>
+        </button>
 
         <div id="fallbackNote" class="warn-badge" role="status" aria-live="polite" hidden>
           <svg class="ico ico-warn" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -193,24 +236,11 @@
         </div>
       </div>
     </section>
-
-    <section class="specimen" aria-labelledby="specimenHeading">
-      <div class="spec-head">
-        <h2 id="specimenHeading">字形库</h2>
-        <div class="tabs" id="glyphTabs" role="tablist" aria-label="字形分组"></div>
-      </div>
-
-      <div id="glyphGrid" class="glyph-grid" role="tabpanel"></div>
-
-      <div class="grid-more-wrap" id="showMoreWrap" hidden>
-        <button type="button" id="showMoreBtn" class="btn-secondary">显示更多</button>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>奶蛙字体仅供个人非商业学习交流</p>
+      <p id="footerText">奶蛙字体仅供个人非商业学习交流</p>
     </div>
   </footer>
 
@@ -218,6 +248,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./glyphs.js?v=230"></script>
-  <script src="./app.js?v=230"></script>
+  <script src="./app.js?v=231"></script>
 </body>
 </html>

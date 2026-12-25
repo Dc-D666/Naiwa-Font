@@ -1,17 +1,5 @@
 const ASSET_VERSION = window.NAIWA_ASSET_VERSION || "230";
 const GLYPHS = window.NAIWA_GLYPHS || [];
-const GROUPS = window.NAIWA_GROUPS || [
-  { id: "upper", label: "大写字母" },
-  { id: "lower", label: "小写字母" },
-  { id: "digit", label: "数字" },
-  { id: "ascii", label: "英文符号" },
-  { id: "math", label: "数学符号" },
-  { id: "symbol", label: "中文符号" },
-  { id: "icon", label: "图形符号" },
-  { id: "all", label: "全部" }
-];
-
-const GROUP_IDS = new Set(GROUPS.map(g => g.id));
 const META_MAP = Object.fromEntries(
   GLYPHS.map(it => [
     it.ch,
@@ -20,8 +8,127 @@ const META_MAP = Object.fromEntries(
 );
 const SUPPORTED = new Set(GLYPHS.map(it => it.ch));
 
+const I18N = {
+  zh: {
+    htmlLang: "zh-CN",
+    title: "奶蛙字体",
+    wordmarkAria: "奶蛙字体",
+    mascotAria: "点击互动",
+    mascotAlt: "奶蛙",
+    githubAria: "前往 GitHub 仓库",
+    githubTooltip: "查看源码",
+    langLabel: "English",
+    langAria: "切换为英文",
+    langTooltip: "切换界面语言",
+    musicLabel: "音乐",
+    musicPlay: "开启音乐",
+    musicMute: "关闭音乐",
+    playgroundAria: "字体预览",
+    settingsBtn: "设置",
+    settingsAria: "样式设置",
+    modeAria: "字体版本",
+    modeColor: "彩色版",
+    modeMono: "单色版",
+    bgAria: "画布底色",
+    bgDark: "深咖底",
+    bgCream: "暖米底",
+    bgLight: "浅灰底",
+    bgChecker: "透明底",
+    animAria: "动态效果",
+    animStill: "静止",
+    animShake: "抖动",
+    sizeLabel: "字号",
+    gapLabel: "字距",
+    colorLabel: "颜色",
+    downloadBtn: "下载字体",
+    downloadMenuAria: "选择下载版本",
+    dlColorLabel: "彩色版",
+    dlColorTip: "macOS 与 iOS 显示彩色立体，Windows 自动显示单色",
+    dlMonoLabel: "单色版",
+    dlMonoTip: "各系统均可正常显示的通用单色字体",
+    exportBtn: "导出图片",
+    editorAria: "预览输入区",
+    editorPlaceholder: "输入文字…",
+    randomBtn: "随机",
+    randomTip: "随机填入示例文字",
+    fallbackPrefix: "暂未收录：",
+    footerText: "奶蛙字体仅供个人非商业学习交流",
+    toastDownloading: label => `正在下载${label}`,
+    toastAudioRetry: "音频未能播放，请再试一次",
+    toastEmptyExport: "请先输入文字",
+    toastNoGlyphsExport: "当前文字暂未收录，无法导出",
+    toastExportColor: "已导出彩色版图片",
+    toastExportMono: "已导出单色版图片"
+  },
+  en: {
+    htmlLang: "en",
+    title: "Naiwa Font",
+    wordmarkAria: "Naiwa Font",
+    mascotAria: "Tap mascot",
+    mascotAlt: "Naiwa",
+    githubAria: "Open GitHub repository",
+    githubTooltip: "View source",
+    langLabel: "中文",
+    langAria: "Switch to Chinese",
+    langTooltip: "Switch language",
+    musicLabel: "Music",
+    musicPlay: "Play music",
+    musicMute: "Mute music",
+    playgroundAria: "Font preview",
+    settingsBtn: "Settings",
+    settingsAria: "Style settings",
+    modeAria: "Font edition",
+    modeColor: "Color",
+    modeMono: "Monochrome",
+    bgAria: "Canvas background",
+    bgDark: "Dark",
+    bgCream: "Cream",
+    bgLight: "Light",
+    bgChecker: "Transparent",
+    animAria: "Motion",
+    animStill: "Still",
+    animShake: "Shake",
+    sizeLabel: "Size",
+    gapLabel: "Spacing",
+    colorLabel: "Color",
+    downloadBtn: "Download",
+    downloadMenuAria: "Choose font edition",
+    dlColorLabel: "Color",
+    dlColorTip: "Shows color on macOS and iOS, falls back to monochrome on Windows",
+    dlMonoLabel: "Monochrome",
+    dlMonoTip: "Standard monochrome font compatible across all systems",
+    exportBtn: "Export image",
+    editorAria: "Preview editor",
+    editorPlaceholder: "Type here…",
+    randomBtn: "Random",
+    randomTip: "Insert random sample",
+    fallbackPrefix: "Unsupported: ",
+    footerText: "Naiwa Font is for personal non-commercial use",
+    toastDownloading: label => `Downloading ${label}`,
+    toastAudioRetry: "Could not play audio, please try again",
+    toastEmptyExport: "Please enter some text first",
+    toastNoGlyphsExport: "Current characters are not supported for export",
+    toastExportColor: "Exported color image",
+    toastExportMono: "Exported monochrome image"
+  }
+};
+
+const RANDOM_SAMPLES = [
+  "NAIWA 2026!\nHello, 「cafe」~",
+  "NAIWA!\n★ Super Fun ★",
+  "Hello, naiwa!\n(yay!) ♥",
+  "「2026」￥99\n100% sweet~",
+  "cafe & tea~\n24h open ♪",
+  "2 + 2 = 4\nπ ≈ 3.14 ∞",
+  "Good Day!\n☀ 26℃ ☁",
+  "Lucky #7\n☆ 100% ☆",
+  "Hey! (o_o)\n♪ la la la ♫",
+  "《Naiwa》\nVol. 2026!",
+  "$9.99 & €8.50\n£7.50 ¥99",
+  "½ + ¼ = ¾\n√9 = 3 ✓"
+];
+
 const DEFAULTS = {
-  tab: GROUPS[0]?.id || "upper",
   mode: "3d",
   bg: "dark",
   anim: "still",
@@ -30,15 +137,21 @@ const DEFAULTS = {
   color: "#b87600"
 };
 
+const VALID_LANGS = new Set(["zh", "en"]);
 const VALID_MODES = new Set(["3d", "mono"]);
 const VALID_BGS = new Set(["dark", "cream", "light", "checker"]);
 const VALID_ANIMS = new Set(["still", "shake"]);
-const GLYPH_CAP = 32;
-const INIT_TEXT = "NAIWA 2026!\nHello, 「cafe」~";
+const LANG_STORAGE_KEY = "naiwa-lang";
+const INIT_TEXT = RANDOM_SAMPLES[0];
+const MOBILE_MQ = window.matchMedia("(max-width: 720px)");
 
+const playgroundSection = document.getElementById("playgroundSection");
 const stage = document.getElementById("stage");
 const ce3d = document.getElementById("ce3d");
 const monoInput = document.getElementById("monoInput");
+const controlsPanel = document.getElementById("controlsPanel");
+const settingsBtn = document.getElementById("settingsBtn");
+const settingsBtnLabel = document.getElementById("settingsBtnLabel");
 const modeSel = document.getElementById("modeSel");
 const bgSel = document.getElementById("bgSel");
 const animSel = document.getElementById("animSel");
@@ -50,31 +163,53 @@ const monoColor = document.getElementById("monoColor");
 const monoColorWrap = document.getElementById("monoColorWrap");
 const fallbackNote = document.getElementById("fallbackNote");
 const fallbackText = document.getElementById("fallbackText");
-const glyphTabs = document.getElementById("glyphTabs");
-const glyphGrid = document.getElementById("glyphGrid");
-const showMoreWrap = document.getElementById("showMoreWrap");
-const showMoreBtn = document.getElementById("showMoreBtn");
+const randomBtn = document.getElementById("randomBtn");
+const randomBtnLabel = document.getElementById("randomBtnLabel");
 const heroWordmark = document.getElementById("heroWordmark");
 const heroMascotBtn = document.getElementById("heroMascotBtn");
 const heroMascot = document.getElementById("heroMascot");
+const githubLink = document.getElementById("githubLink");
+const langToggle = document.getElementById("langToggle");
+const langLabel = document.getElementById("langLabel");
+const footerText = document.getElementById("footerText");
 const toast = document.getElementById("toast");
 
 const downloadMenuWrap = document.getElementById("downloadMenuWrap");
 const downloadBtn = document.getElementById("downloadBtn");
+const downloadBtnLabel = document.getElementById("downloadBtnLabel");
 const downloadPopover = document.getElementById("downloadPopover");
+const dlColorRow = document.getElementById("dlColorRow");
+const dlColorText = document.getElementById("dlColorText");
+const dlMonoRow = document.getElementById("dlMonoRow");
+const dlMonoText = document.getElementById("dlMonoText");
 const exportPngBtn = document.getElementById("exportPngBtn");
+
+const optModeColor = document.getElementById("optModeColor");
+const optModeMono = document.getElementById("optModeMono");
+const optBgDark = document.getElementById("optBgDark");
+const optBgCream = document.getElementById("optBgCream");
+const optBgLight = document.getElementById("optBgLight");
+const optBgChecker = document.getElementById("optBgChecker");
+const optAnimStill = document.getElementById("optAnimStill");
+const optAnimShake = document.getElementById("optAnimShake");
+const sizeLabel = document.getElementById("sizeLabel");
+const gapLabel = document.getElementById("gapLabel");
+const colorLabel = document.getElementById("colorLabel");
 
 const bgm = document.getElementById("bgm");
 const bgmToggle = document.getElementById("bgmToggle");
 const bgmLabel = document.getElementById("bgmLabel");
 
-const state = { ...DEFAULTS };
-let expandedCurrentTab = false;
+const state = { lang: "zh", ...DEFAULTS };
+let langInUrl = false;
 let prevMode = "3d";
 let isComposing = false;
-let lastCeSelection = null;
 let toastTimer = null;
 const imgCache = new Map();
+
+function t() {
+  return I18N[state.lang] || I18N.zh;
+}
 
 function showToast(msg) {
   toast.textContent = msg;
@@ -84,14 +219,114 @@ function showToast(msg) {
 }
 
 // ---------------------------------------------------------------------------
-// Unified skeleton image reveal (zero layout shift)
+// Language detection, switching & localization
 // ---------------------------------------------------------------------------
 
-function attachImageWithSkeleton(slotEl, src, alt, widthPx, heightPx, lazy = false) {
+function detectSystemLang() {
+  const candidates = Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || ""];
+  for (const entry of candidates) {
+    if (typeof entry === "string" && entry.trim()) {
+      return entry.toLowerCase().startsWith("zh") ? "zh" : "en";
+    }
+  }
+  return "zh";
+}
+
+function readSavedLang() {
+  try {
+    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+    return saved && VALID_LANGS.has(saved) ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveLangPreference(lang) {
+  try {
+    window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+  } catch {}
+}
+
+function applyLanguageUI() {
+  const dict = t();
+  document.documentElement.lang = dict.htmlLang;
+  document.title = dict.title;
+
+  heroWordmark.setAttribute("aria-label", dict.wordmarkAria);
+  heroMascotBtn.setAttribute("aria-label", dict.mascotAria);
+  heroMascot.alt = dict.mascotAlt;
+
+  githubLink.setAttribute("aria-label", dict.githubAria);
+  githubLink.setAttribute("data-tooltip", dict.githubTooltip);
+
+  langLabel.textContent = dict.langLabel;
+  langToggle.setAttribute("aria-label", dict.langAria);
+  langToggle.setAttribute("data-tooltip", dict.langTooltip);
+
+  bgmLabel.textContent = dict.musicLabel;
+  updateBgmTooltip(!bgm.paused);
+
+  playgroundSection.setAttribute("aria-label", dict.playgroundAria);
+  settingsBtnLabel.textContent = dict.settingsBtn;
+  settingsBtn.setAttribute("aria-label", dict.settingsAria);
+
+  modeSel.setAttribute("aria-label", dict.modeAria);
+  optModeColor.textContent = dict.modeColor;
+  optModeMono.textContent = dict.modeMono;
+
+  bgSel.setAttribute("aria-label", dict.bgAria);
+  optBgDark.textContent = dict.bgDark;
+  optBgCream.textContent = dict.bgCream;
+  optBgLight.textContent = dict.bgLight;
+  optBgChecker.textContent = dict.bgChecker;
+
+  animSel.setAttribute("aria-label", dict.animAria);
+  optAnimStill.textContent = dict.animStill;
+  optAnimShake.textContent = dict.animShake;
+
+  sizeLabel.textContent = dict.sizeLabel;
+  gapLabel.textContent = dict.gapLabel;
+  colorLabel.textContent = dict.colorLabel;
+
+  downloadBtnLabel.textContent = dict.downloadBtn;
+  downloadPopover.setAttribute("aria-label", dict.downloadMenuAria);
+  dlColorText.textContent = dict.dlColorLabel;
+  dlColorRow.setAttribute("data-tooltip", dict.dlColorTip);
+  dlMonoText.textContent = dict.dlMonoLabel;
+  dlMonoRow.setAttribute("data-tooltip", dict.dlMonoTip);
+
+  exportPngBtn.textContent = dict.exportBtn;
+
+  ce3d.setAttribute("aria-label", dict.editorAria);
+  ce3d.setAttribute("data-placeholder", dict.editorPlaceholder);
+  monoInput.setAttribute("aria-label", dict.editorAria);
+  monoInput.placeholder = dict.editorPlaceholder;
+
+  randomBtnLabel.textContent = dict.randomBtn;
+  randomBtn.setAttribute("data-tooltip", dict.randomTip);
+
+  footerText.textContent = dict.footerText;
+  updateFallbackNote(getPlainText());
+}
+
+langToggle.addEventListener("click", () => {
+  state.lang = state.lang === "zh" ? "en" : "zh";
+  langInUrl = true;
+  saveLangPreference(state.lang);
+  applyLanguageUI();
+  syncStateToUrl();
+});
+
+// ---------------------------------------------------------------------------
+// Unified skeleton wordmark reveal (zero layout shift)
+// ---------------------------------------------------------------------------
+
+function attachImageWithSkeleton(slotEl, src, alt, widthPx, heightPx) {
   const im = document.createElement("img");
   im.alt = alt;
   im.decoding = "async";
-  if (lazy) im.loading = "lazy";
   if (widthPx) im.width = widthPx;
   if (heightPx) im.height = heightPx;
 
@@ -116,12 +351,12 @@ function hydrateWordmark() {
     const meta = META_MAP[ch];
     if (!meta) return;
     slot.style.setProperty("--r", String(meta.r));
-    attachImageWithSkeleton(slot, meta.url, ch, Math.round(48 * meta.r), 48, false);
+    attachImageWithSkeleton(slot, meta.url, ch, Math.round(48 * meta.r), 48);
   });
 }
 
 // ---------------------------------------------------------------------------
-// URL query-parameter state sync (tab, mode, bg, anim, size, gap, color)
+// URL query-parameter state sync (lang, mode, bg, anim, size, gap, color)
 // ---------------------------------------------------------------------------
 
 function clampInt(val, min, max, fallback) {
@@ -139,8 +374,14 @@ function normalizeHexColor(val, fallback) {
 function readStateFromUrl() {
   const params = new URLSearchParams(window.location.search);
 
-  const tab = params.get("tab");
-  state.tab = tab && GROUP_IDS.has(tab) ? tab : DEFAULTS.tab;
+  const rawLang = (params.get("lang") || "").trim().toLowerCase();
+  if (VALID_LANGS.has(rawLang)) {
+    state.lang = rawLang;
+    langInUrl = true;
+  } else {
+    state.lang = readSavedLang() || detectSystemLang();
+    langInUrl = false;
+  }
 
   const mode = params.get("mode");
   state.mode = mode && VALID_MODES.has(mode) ? mode : DEFAULTS.mode;
@@ -158,7 +399,7 @@ function readStateFromUrl() {
 
 function syncStateToUrl() {
   const params = new URLSearchParams();
-  if (state.tab !== DEFAULTS.tab) params.set("tab", state.tab);
+  if (langInUrl) params.set("lang", state.lang);
   if (state.mode !== DEFAULTS.mode) params.set("mode", state.mode);
   if (state.bg !== DEFAULTS.bg) params.set("bg", state.bg);
   if (state.anim !== DEFAULTS.anim) params.set("anim", state.anim);
@@ -181,7 +422,7 @@ function applyStateToControls() {
 }
 
 // ---------------------------------------------------------------------------
-// Real-text span contenteditable editor (3D color mode)
+// Real-text span contenteditable editor (color mode)
 // ---------------------------------------------------------------------------
 
 function makeGlyphNode(ch) {
@@ -303,7 +544,6 @@ function setCaretCharOffset(root, target) {
     sel.removeAllRanges();
     sel.addRange(r);
   }
-  lastCeSelection = { start: target, end: target };
 }
 
 function updateFallbackNote(raw) {
@@ -315,7 +555,7 @@ function updateFallbackNote(raw) {
     )
   ];
   if (skipped.length > 0) {
-    fallbackText.textContent = `暂未收录：${skipped.join(" ")}`;
+    fallbackText.textContent = `${t().fallbackPrefix}${skipped.join(" ")}`;
     fallbackNote.hidden = false;
   } else {
     fallbackText.textContent = "";
@@ -390,8 +630,6 @@ function syncCE() {
   if (isComposing) return;
   if (isAlreadyNormalized()) {
     updateFallbackNote(readPlainText(ce3d));
-    const offsets = getSelectionOffsets(ce3d);
-    if (offsets) lastCeSelection = offsets;
     return;
   }
   const offset = getCaretCharOffset(ce3d);
@@ -418,12 +656,6 @@ ce3d.addEventListener("keydown", e => {
     const next = `${cur.slice(0, offsets.start)}\n${cur.slice(offsets.end)}`;
     render3DFromText(next, offsets.start + 1);
   }
-});
-
-document.addEventListener("selectionchange", () => {
-  if (state.mode !== "3d") return;
-  const offsets = getSelectionOffsets(ce3d);
-  if (offsets) lastCeSelection = offsets;
 });
 
 ce3d.addEventListener("copy", e => {
@@ -453,34 +685,12 @@ ce3d.addEventListener("paste", e => {
   render3DFromText(next, offsets.start + text.length);
 });
 
-function insertAtCaret(ch) {
-  if (state.mode === "mono") {
-    const s = monoInput.selectionStart ?? monoInput.value.length;
-    const e = monoInput.selectionEnd ?? monoInput.value.length;
-    monoInput.value = monoInput.value.slice(0, s) + ch + monoInput.value.slice(e);
-    monoInput.focus();
-    monoInput.setSelectionRange(s + ch.length, s + ch.length);
-    resizeMonoInput();
-    updateFallbackNote(monoInput.value);
-    return;
-  }
-
-  const cur = readPlainText(ce3d);
-  const active = getSelectionOffsets(ce3d);
-  const range = active || lastCeSelection || { start: cur.length, end: cur.length };
-  const start = Math.min(cur.length, Math.max(0, range.start));
-  const end = Math.min(cur.length, Math.max(start, range.end));
-
-  ce3d.focus();
-  render3DFromText(cur.slice(0, start) + ch + cur.slice(end), start + ch.length);
-}
-
 // ---------------------------------------------------------------------------
 // Stage styling & mode sync
 // ---------------------------------------------------------------------------
 
 function resizeMonoInput() {
-  const minH = window.matchMedia("(max-width: 720px)").matches ? 84 : 120;
+  const minH = MOBILE_MQ.matches ? 96 : 120;
   monoInput.style.height = "auto";
   monoInput.style.height = `${Math.max(minH, monoInput.scrollHeight)}px`;
 }
@@ -523,10 +733,6 @@ function applyStyles(pushUrl = true) {
   if (pushUrl) syncStateToUrl();
 }
 
-window.addEventListener("resize", () => {
-  if (state.mode === "mono") resizeMonoInput();
-});
-
 monoInput.addEventListener("input", () => {
   resizeMonoInput();
   updateFallbackNote(monoInput.value);
@@ -538,121 +744,59 @@ monoInput.addEventListener("input", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Presets
+// Random sample button
 // ---------------------------------------------------------------------------
 
-document.querySelectorAll("#presetChips .preset-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const val = btn.dataset.w || "";
-    if (state.mode === "mono") {
-      monoInput.value = val;
-      monoInput.focus();
-      applyStyles(false);
-    } else {
-      ce3d.focus();
-      render3DFromText(val, val.length);
-    }
-  });
+randomBtn.addEventListener("click", () => {
+  const current = getPlainText().replace(/\r/g, "");
+  const pool = RANDOM_SAMPLES.filter(item => item !== current);
+  const chosen = pool.length
+    ? pool[Math.floor(Math.random() * pool.length)]
+    : RANDOM_SAMPLES[0];
+
+  if (state.mode === "mono") {
+    monoInput.value = chosen;
+    monoInput.focus();
+    applyStyles(false);
+  } else {
+    ce3d.focus();
+    render3DFromText(chosen, chosen.length);
+  }
 });
 
 // ---------------------------------------------------------------------------
-// Glyph tabs & capped grid with unified skeleton
+// Mobile Settings dropdown & Download Popover (single-level, mutually exclusive)
 // ---------------------------------------------------------------------------
 
-function renderTabs() {
-  glyphTabs.innerHTML = "";
-  const frag = document.createDocumentFragment();
-  for (const grp of GROUPS) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `tab${grp.id === state.tab ? " active" : ""}`;
-    btn.role = "tab";
-    btn.dataset.tab = grp.id;
-    btn.setAttribute("aria-selected", grp.id === state.tab ? "true" : "false");
-    btn.textContent = grp.label;
-    btn.addEventListener("click", () => {
-      if (state.tab === grp.id) return;
-      state.tab = grp.id;
-      expandedCurrentTab = false;
-      updateActiveTabUI();
-      renderGrid();
-      syncStateToUrl();
-    });
-    frag.appendChild(btn);
-  }
-  glyphTabs.appendChild(frag);
+function setSettingsOpen(open) {
+  controlsPanel.classList.toggle("is-open", open);
+  settingsBtn.setAttribute("aria-expanded", open ? "true" : "false");
 }
-
-function updateActiveTabUI() {
-  glyphTabs.querySelectorAll(".tab").forEach(btn => {
-    const isActive = btn.dataset.tab === state.tab;
-    btn.classList.toggle("active", isActive);
-    btn.setAttribute("aria-selected", isActive ? "true" : "false");
-  });
-}
-
-function makeGlyphCell(it) {
-  const meta = META_MAP[it.ch];
-  const cell = document.createElement("button");
-  cell.type = "button";
-  cell.className = "g-cell";
-  cell.setAttribute("data-tooltip", "点击插入");
-  cell.setAttribute("aria-label", `插入 ${it.ch}`);
-
-  const thumb = document.createElement("span");
-  thumb.className = "g-thumb is-loading";
-  thumb.style.setProperty("--r", String(meta.r));
-  attachImageWithSkeleton(thumb, meta.url, it.ch, Math.round(54 * meta.r), 54, true);
-
-  const label = document.createElement("span");
-  label.className = "g-char";
-  label.textContent = it.ch;
-
-  cell.appendChild(thumb);
-  cell.appendChild(label);
-  cell.addEventListener("click", () => insertAtCaret(it.ch));
-  return cell;
-}
-
-function renderGrid() {
-  glyphGrid.innerHTML = "";
-  const list = state.tab === "all" ? GLYPHS : GLYPHS.filter(it => it.g === state.tab);
-  const visibleCount = expandedCurrentTab ? list.length : Math.min(list.length, GLYPH_CAP);
-  const frag = document.createDocumentFragment();
-
-  for (let i = 0; i < visibleCount; i++) {
-    frag.appendChild(makeGlyphCell(list[i]));
-  }
-  glyphGrid.appendChild(frag);
-
-  const hasMore = visibleCount < list.length;
-  showMoreWrap.hidden = !hasMore;
-}
-
-showMoreBtn.addEventListener("click", () => {
-  expandedCurrentTab = true;
-  renderGrid();
-});
-
-// ---------------------------------------------------------------------------
-// Single-level Download Popover Menu
-// ---------------------------------------------------------------------------
 
 function setDownloadMenuOpen(open) {
   downloadPopover.hidden = !open;
   downloadBtn.setAttribute("aria-expanded", open ? "true" : "false");
 }
 
+settingsBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  const nextOpen = !controlsPanel.classList.contains("is-open");
+  if (nextOpen) setDownloadMenuOpen(false);
+  setSettingsOpen(nextOpen);
+});
+
 downloadBtn.addEventListener("click", e => {
   e.stopPropagation();
   const nextOpen = downloadPopover.hidden;
+  if (nextOpen) setSettingsOpen(false);
   setDownloadMenuOpen(nextOpen);
 });
 
 downloadPopover.querySelectorAll(".menu-row").forEach(row => {
   row.addEventListener("click", () => {
-    const label = row.dataset.label || "字体";
-    showToast(`正在下载${label}`);
+    const edition = row.dataset.edition;
+    const label = edition === "mono" ? t().dlMonoLabel : t().dlColorLabel;
+    showToast(t().toastDownloading(label));
     setDownloadMenuOpen(false);
   });
 });
@@ -661,15 +805,32 @@ document.addEventListener("click", e => {
   if (!downloadPopover.hidden && !downloadMenuWrap.contains(e.target)) {
     setDownloadMenuOpen(false);
   }
+  if (
+    controlsPanel.classList.contains("is-open") &&
+    !controlsPanel.contains(e.target) &&
+    !settingsBtn.contains(e.target)
+  ) {
+    setSettingsOpen(false);
+  }
 });
 
 document.addEventListener("keydown", e => {
-  if (downloadPopover.hidden) return;
   if (e.key === "Escape") {
-    e.preventDefault();
-    setDownloadMenuOpen(false);
-    downloadBtn.focus();
-  } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    if (!downloadPopover.hidden) {
+      e.preventDefault();
+      setDownloadMenuOpen(false);
+      downloadBtn.focus();
+      return;
+    }
+    if (controlsPanel.classList.contains("is-open")) {
+      e.preventDefault();
+      setSettingsOpen(false);
+      settingsBtn.focus();
+      return;
+    }
+  }
+
+  if (!downloadPopover.hidden && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
     const items = [...downloadPopover.querySelectorAll(".menu-row")];
     if (!items.length) return;
     e.preventDefault();
@@ -680,6 +841,13 @@ document.addEventListener("keydown", e => {
         : (idx - 1 + items.length) % items.length;
     items[nextIdx].focus();
   }
+});
+
+window.addEventListener("resize", () => {
+  if (!MOBILE_MQ.matches && controlsPanel.classList.contains("is-open")) {
+    setSettingsOpen(false);
+  }
+  if (state.mode === "mono") resizeMonoInput();
 });
 
 // ---------------------------------------------------------------------------
@@ -701,10 +869,17 @@ bgm.loop = true;
 let userMuted = false;
 let unlockBound = false;
 
+function updateBgmTooltip(playing) {
+  const action = playing ? t().musicMute : t().musicPlay;
+  bgmToggle.setAttribute("aria-label", action);
+  bgmToggle.setAttribute("data-tooltip", action);
+}
+
 function setBgmUI(playing) {
   bgmToggle.classList.toggle("is-playing", playing);
   bgmToggle.setAttribute("aria-pressed", playing ? "true" : "false");
-  bgmLabel.textContent = playing ? "关闭魔笑" : "开启魔笑";
+  bgmLabel.textContent = t().musicLabel;
+  updateBgmTooltip(playing);
 }
 
 function unbindUnlockListeners() {
@@ -752,7 +927,7 @@ bgmToggle.addEventListener("click", async e => {
       setBgmUI(true);
     } catch {
       setBgmUI(false);
-      showToast("音频未能播放，请再试一次");
+      showToast(t().toastAudioRetry);
     }
   } else {
     userMuted = true;
@@ -804,7 +979,7 @@ function triggerDownload(cv, name) {
 exportPngBtn.addEventListener("click", async () => {
   const strLines = getPlainText().replace(/\r/g, "").split("\n");
   if (!strLines.some(l => l.trim())) {
-    showToast("请先输入文字");
+    showToast(t().toastEmptyExport);
     return;
   }
 
@@ -838,7 +1013,7 @@ exportPngBtn.addEventListener("click", async () => {
       }
     });
     triggerDownload(cv, `naiwa-${safeFileSlug(strLines.join("-"))}-mono.png`);
-    showToast("已导出单色版图片");
+    showToast(t().toastExportMono);
     return;
   }
 
@@ -868,7 +1043,7 @@ exportPngBtn.addEventListener("click", async () => {
   }
 
   if (!hasAnyGlyph) {
-    showToast("当前文字暂未收录，无法导出");
+    showToast(t().toastNoGlyphsExport);
     return;
   }
 
@@ -892,7 +1067,7 @@ exportPngBtn.addEventListener("click", async () => {
   });
 
   triggerDownload(cv, `naiwa-${safeFileSlug(strLines.join("-"))}-color.png`);
-  showToast("已导出彩色版图片");
+  showToast(t().toastExportColor);
 });
 
 // ---------------------------------------------------------------------------
@@ -905,12 +1080,11 @@ applyStateToControls();
 prevMode = state.mode;
 render3DFromText(INIT_TEXT);
 monoInput.value = INIT_TEXT;
+applyLanguageUI();
 applyStyles(false);
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => {
     if (state.mode === "mono") resizeMonoInput();
   });
 }
-renderTabs();
-renderGrid();
 tryAutoPlay();

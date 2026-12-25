@@ -663,22 +663,42 @@ button[aria-expanded="true"] .ico-chevron {
   table-layout: fixed;
 }
 
-.compat-table colgroup,
+.compat-table-mobile {
+  display: none;
+}
+
 .compat-table th,
 .compat-table td {
   text-align: left;
 }
 
-.compat-table thead th:nth-child(1) {
-  width: 44%;
+.compat-table-desktop thead th {
+  width: 20%;
+  padding: 13px 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-.compat-table thead th:nth-child(2),
-.compat-table thead th:nth-child(3) {
-  width: 28%;
+.compat-table-desktop thead th:first-child {
+  font-size: 12.5px;
+  color: var(--muted);
 }
 
-.compat-table thead th {
+.compat-table-mobile thead th:nth-child(1) {
+  width: 34%;
+}
+
+.compat-table-mobile thead th:nth-child(2) {
+  width: 34%;
+}
+
+.compat-table-mobile thead th:nth-child(3) {
+  width: 32%;
+}
+
+.compat-table-mobile thead th {
   padding: 12px 0;
   font-size: 12.5px;
   font-weight: 500;
@@ -705,6 +725,7 @@ button[aria-expanded="true"] .ico-chevron {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
 }
 
 .platform-ico {
@@ -1007,16 +1028,12 @@ button[aria-expanded="true"][data-tooltip]::after {
     padding: 4px 14px;
   }
 
-  .compat-table thead th:nth-child(1) {
-    width: 34%;
+  .compat-table-desktop {
+    display: none;
   }
 
-  .compat-table thead th:nth-child(2) {
-    width: 34%;
-  }
-
-  .compat-table thead th:nth-child(3) {
-    width: 32%;
+  .compat-table-mobile {
+    display: table;
   }
 
   .compat-table tbody th,

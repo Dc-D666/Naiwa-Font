@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>奶蛙字体</title>
   <link rel="icon" type="image/png" href="./assets/mascots/naiwa-laugh.png?v=230" />
-  <link rel="stylesheet" href="./styles.css?v=232" />
+  <link rel="stylesheet" href="./styles.css?v=233" />
 </head>
 <body>
   <header class="site-header">
@@ -284,12 +284,140 @@
     <section class="compat" aria-labelledby="compatHeading">
       <h2 class="compat-heading" id="compatHeading">可用范围</h2>
       <div class="compat-surface">
-        <table class="compat-table">
+        <table class="compat-table compat-table-desktop">
           <thead>
             <tr>
-              <th scope="col" id="compatColSystem">系统</th>
-              <th scope="col" id="compatColColor">彩色版</th>
-              <th scope="col" id="compatColMono">单色版</th>
+              <th scope="col" class="compat-edition-col">版本</th>
+              <th scope="col">
+                <span class="platform-cell">
+                  <svg class="ico platform-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M16.37 12.68c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.63-1.7-3.19-1.72-1.35-.14-2.66.8-3.35.8-.7 0-1.76-.78-2.9-.76-1.48.02-2.85.87-3.61 2.2-1.55 2.69-.4 6.66 1.1 8.84.74 1.07 1.62 2.27 2.78 2.22 1.12-.04 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.96-1.09 2.69-2.16.86-1.25 1.2-2.46 1.22-2.52-.03-.01-2.39-.92-2.42-3.57zM14.18 6.13c.61-.75 1.03-1.78.92-2.82-.89.04-1.97.59-2.6 1.33-.56.65-1.06 1.7-.93 2.71.99.08 2-.5 2.61-1.22z" />
+                  </svg>
+                  <span>macOS</span>
+                </span>
+              </th>
+              <th scope="col">
+                <span class="platform-cell">
+                  <svg class="ico platform-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2" />
+                    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10.5 18h3" />
+                  </svg>
+                  <span>iOS</span>
+                </span>
+              </th>
+              <th scope="col">
+                <span class="platform-cell">
+                  <svg class="ico platform-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M3 3h8.3v8.3H3V3zm9.7 0H21v8.3h-8.3V3zM3 12.7h8.3V21H3v-8.3zm9.7 0H21V21h-8.3v-8.3z" />
+                  </svg>
+                  <span
+                    class="tip-trigger"
+                    tabindex="0"
+                    data-tip-key="winVersionTip"
+                    data-tooltip="Windows 10、Windows 11"
+                  >Windows</span>
+                </span>
+              </th>
+              <th scope="col">
+                <span class="platform-cell">
+                  <svg class="ico platform-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M17.6 11.48c-.39 0-.71-.32-.71-.71s.32-.71.71-.71.71.32.71.71-.32.71-.71.71m-11.2 0c-.39 0-.71-.32-.71-.71s.32-.71.71-.71.71.32.71.71-.32.71-.71.71m11.45-4.26l1.42-2.46a.45.45 0 0 0-.16-.61.45.45 0 0 0-.61.16l-1.44 2.5A10.17 10.17 0 0 0 12 5.75c-2.1 0-4.05.64-5.64 1.72L4.92 4.97a.45.45 0 0 0-.61-.16.45.45 0 0 0-.16.61l1.42 2.46C3.3 9.21 1.79 11.53 1.5 14.25h21c-.29-2.72-1.8-5.04-4.05-6.37" />
+                  </svg>
+                  <span>Android</span>
+                </span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="compat-color-label">彩色版</th>
+              <td>
+                <span class="status-cell is-yes">
+                  <svg class="ico status-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span class="compat-yes-text">支持</span>
+                </span>
+              </td>
+              <td>
+                <span class="status-cell is-yes">
+                  <svg class="ico status-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span class="compat-yes-text">支持</span>
+                </span>
+              </td>
+              <td>
+                <span
+                  class="status-cell is-no tip-trigger"
+                  tabindex="0"
+                  data-tip-key="winColorNoTip"
+                  data-tooltip="彩色版在 Windows 中会自动回退为单色显示"
+                >
+                  <svg class="ico status-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12" />
+                  </svg>
+                  <span class="compat-no-text">不支持</span>
+                </span>
+              </td>
+              <td>
+                <span
+                  class="status-cell is-no tip-trigger tooltip-end"
+                  tabindex="0"
+                  data-tip-key="androidColorNoTip"
+                  data-tooltip="彩色版在 Android 中会自动回退为单色显示"
+                >
+                  <svg class="ico status-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12" />
+                  </svg>
+                  <span class="compat-no-text">不支持</span>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" class="compat-mono-label">单色版</th>
+              <td>
+                <span class="status-cell is-yes">
+                  <svg class="ico status-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span class="compat-yes-text">支持</span>
+                </span>
+              </td>
+              <td>
+                <span class="status-cell is-yes">
+                  <svg class="ico status-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span class="compat-yes-text">支持</span>
+                </span>
+              </td>
+              <td>
+                <span class="status-cell is-yes">
+                  <svg class="ico status-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span class="compat-yes-text">支持</span>
+                </span>
+              </td>
+              <td>
+                <span class="status-cell is-yes">
+                  <svg class="ico status-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span class="compat-yes-text">支持</span>
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="compat-table compat-table-mobile">
+          <thead>
+            <tr>
+              <th scope="col" class="compat-system-col">系统</th>
+              <th scope="col" class="compat-color-label">彩色版</th>
+              <th scope="col" class="compat-mono-label">单色版</th>
             </tr>
           </thead>
           <tbody>
@@ -354,8 +482,8 @@
                   </svg>
                   <span
                     class="tip-trigger tooltip-start"
-                    id="winPlatformTip"
                     tabindex="0"
+                    data-tip-key="winVersionTip"
                     data-tooltip="Windows 10、Windows 11"
                   >Windows</span>
                 </span>
@@ -363,8 +491,8 @@
               <td>
                 <span
                   class="status-cell is-no tip-trigger"
-                  id="winColorNoCell"
                   tabindex="0"
+                  data-tip-key="winColorNoTip"
                   data-tooltip="彩色版在 Windows 中会自动回退为单色显示"
                 >
                   <svg class="ico status-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -394,8 +522,8 @@
               <td>
                 <span
                   class="status-cell is-no tip-trigger"
-                  id="androidColorNoCell"
                   tabindex="0"
+                  data-tip-key="androidColorNoTip"
                   data-tooltip="彩色版在 Android 中会自动回退为单色显示"
                 >
                   <svg class="ico status-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -429,6 +557,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./glyphs.js?v=230"></script>
-  <script src="./app.js?v=232"></script>
+  <script src="./app.js?v=233"></script>
 </body>
 </html>

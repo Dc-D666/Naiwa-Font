@@ -50,6 +50,7 @@ const I18N = {
     randomTip: "随机填入示例文字",
     fallbackPrefix: "暂未收录：",
     compatHeading: "可用范围",
+    compatColEdition: "版本",
     compatColSystem: "系统",
     compatColColor: "彩色版",
     compatColMono: "单色版",
@@ -107,6 +108,7 @@ const I18N = {
     randomTip: "隨機填入範例文字",
     fallbackPrefix: "暫未收錄：",
     compatHeading: "適用範圍",
+    compatColEdition: "版本",
     compatColSystem: "系統",
     compatColColor: "彩色版",
     compatColMono: "單色版",
@@ -164,6 +166,7 @@ const I18N = {
     randomTip: "Insert random sample",
     fallbackPrefix: "Unsupported: ",
     compatHeading: "Compatibility",
+    compatColEdition: "Edition",
     compatColSystem: "System",
     compatColColor: "Color",
     compatColMono: "Monochrome",
@@ -221,6 +224,7 @@ const I18N = {
     randomTip: "サンプル文字をランダムに入力",
     fallbackPrefix: "未収録：",
     compatHeading: "対応環境",
+    compatColEdition: "種類",
     compatColSystem: "システム",
     compatColColor: "カラー",
     compatColMono: "単色",
@@ -278,6 +282,7 @@ const I18N = {
     randomTip: "예시 문구를 무작위로 입력",
     fallbackPrefix: "미지원 문자: ",
     compatHeading: "지원 환경",
+    compatColEdition: "버전",
     compatColSystem: "시스템",
     compatColColor: "컬러",
     compatColMono: "단색",
@@ -335,6 +340,7 @@ const I18N = {
     randomTip: "Insertar ejemplo aleatorio",
     fallbackPrefix: "No compatible: ",
     compatHeading: "Compatibilidad",
+    compatColEdition: "Versión",
     compatColSystem: "Sistema",
     compatColColor: "Color",
     compatColMono: "Monocromo",
@@ -436,12 +442,6 @@ const gapLabel = document.getElementById("gapLabel");
 const colorLabel = document.getElementById("colorLabel");
 
 const compatHeading = document.getElementById("compatHeading");
-const compatColSystem = document.getElementById("compatColSystem");
-const compatColColor = document.getElementById("compatColColor");
-const compatColMono = document.getElementById("compatColMono");
-const winPlatformTip = document.getElementById("winPlatformTip");
-const winColorNoCell = document.getElementById("winColorNoCell");
-const androidColorNoCell = document.getElementById("androidColorNoCell");
 
 const bgm = document.getElementById("bgm");
 const bgmToggle = document.getElementById("bgmToggle");
@@ -572,18 +572,30 @@ function applyLanguageUI() {
   randomBtn.setAttribute("data-tooltip", dict.randomTip);
 
   compatHeading.textContent = dict.compatHeading;
-  compatColSystem.textContent = dict.compatColSystem;
-  compatColColor.textContent = dict.compatColColor;
-  compatColMono.textContent = dict.compatColMono;
+  document.querySelectorAll(".compat-edition-col").forEach(el => {
+    el.textContent = dict.compatColEdition;
+  });
+  document.querySelectorAll(".compat-system-col").forEach(el => {
+    el.textContent = dict.compatColSystem;
+  });
+  document.querySelectorAll(".compat-color-label").forEach(el => {
+    el.textContent = dict.compatColColor;
+  });
+  document.querySelectorAll(".compat-mono-label").forEach(el => {
+    el.textContent = dict.compatColMono;
+  });
   document.querySelectorAll(".compat-yes-text").forEach(el => {
     el.textContent = dict.compatYes;
   });
   document.querySelectorAll(".compat-no-text").forEach(el => {
     el.textContent = dict.compatNo;
   });
-  winPlatformTip.setAttribute("data-tooltip", dict.winVersionTip);
-  winColorNoCell.setAttribute("data-tooltip", dict.winColorNoTip);
-  androidColorNoCell.setAttribute("data-tooltip", dict.androidColorNoTip);
+  document.querySelectorAll("[data-tip-key]").forEach(el => {
+    const key = el.dataset.tipKey;
+    if (key && dict[key]) {
+      el.setAttribute("data-tooltip", dict[key]);
+    }
+  });
 
   footerText.textContent = dict.footerText;
   updateFallbackNote(getPlainText());

@@ -969,9 +969,18 @@ button[aria-expanded="true"][data-tooltip]::after {
     display: contents;
   }
 
+  .settings-btn {
+    order: 1;
+  }
+
   .download-menu-wrap {
+    order: 2;
     width: 100%;
     min-width: 0;
+  }
+
+  .controls-right .btn-primary {
+    order: 3;
   }
 
   .settings-btn,
@@ -988,16 +997,14 @@ button[aria-expanded="true"][data-tooltip]::after {
 
   .controls-panel {
     display: none;
-    position: absolute;
-    top: calc(100% + 6px);
-    left: 0;
-    right: 0;
-    z-index: 35;
-    padding: 12px;
-    border-radius: var(--radius-md);
-    background-color: var(--surface-popover);
-    border: 1px solid var(--border-subtle);
-    box-shadow: 0 10px 28px rgba(42, 34, 18, 0.12);
+    order: 4;
+    grid-column: 1 / -1;
+    position: static;
+    width: 100%;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }

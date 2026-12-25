@@ -1542,14 +1542,6 @@ document.addEventListener("click", e => {
   if (!downloadPopover.hidden && !downloadMenuWrap.contains(e.target)) {
     setDownloadMenuOpen(false);
   }
-  if (
-    MOBILE_MQ.matches &&
-    controlsPanel.classList.contains("is-open") &&
-    !controlsPanel.contains(e.target) &&
-    !settingsBtn.contains(e.target)
-  ) {
-    setSettingsOpen(false);
-  }
 });
 
 document.addEventListener("keydown", e => {

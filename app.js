@@ -8,6 +8,21 @@ const META_MAP = Object.fromEntries(
 );
 const SUPPORTED = new Set(GLYPHS.map(it => it.ch));
 
+const LANG_LIST = [
+  "zh-CN",
+  "zh-TW",
+  "en",
+  "ja",
+  "ko",
+  "fr",
+  "de",
+  "es",
+  "pt",
+  "it",
+  "ru",
+  "vi"
+];
+
 const I18N = {
   "zh-CN": {
     htmlLang: "zh-CN",
@@ -299,6 +314,122 @@ const I18N = {
     toastExportColor: "컬러 이미지를 저장했습니다",
     toastExportMono: "단색 이미지를 저장했습니다"
   },
+  fr: {
+    htmlLang: "fr",
+    nativeName: "Français",
+    title: "Police Naiwa",
+    wordmarkAria: "Police Naiwa",
+    mascotAria: "Toucher la mascotte",
+    mascotAlt: "Naiwa",
+    githubAria: "Ouvrir le dépôt GitHub",
+    githubTooltip: "Voir le code",
+    langMenuAria: "Choisir la langue",
+    musicLabel: "Musique",
+    musicPlay: "Lancer la musique",
+    musicMute: "Couper la musique",
+    playgroundAria: "Aperçu de la police",
+    settingsBtn: "Réglages",
+    settingsAria: "Réglages d’affichage",
+    modeAria: "Version de police",
+    modeColor: "Couleur",
+    modeMono: "Monochrome",
+    bgAria: "Fond du cadre",
+    bgDark: "Sombre",
+    bgCream: "Crème",
+    bgLight: "Clair",
+    bgChecker: "Transparent",
+    animAria: "Animation",
+    animStill: "Fixe",
+    animShake: "Vibrer",
+    sizeLabel: "Taille",
+    gapLabel: "Écart",
+    colorLabel: "Couleur",
+    downloadBtn: "Télécharger",
+    downloadMenuAria: "Choisir une version",
+    dlColorLabel: "Couleur",
+    dlMonoLabel: "Monochrome",
+    exportBtn: "Exporter",
+    editorAria: "Zone de texte",
+    editorPlaceholder: "Écrivez ici…",
+    randomBtn: "Texte aléatoire",
+    randomTip: "Insérer un exemple aléatoire",
+    fallbackPrefix: "Non pris en charge : ",
+    compatHeading: "Compatibilité",
+    compatColEdition: "Version",
+    compatColSystem: "Système",
+    compatColColor: "Couleur",
+    compatColMono: "Monochrome",
+    compatYes: "Compatible",
+    compatNo: "Incompatible",
+    winVersionTip: "Windows 10 et Windows 11",
+    winColorNoTip: "S’affiche en monochrome sous Windows au lieu de la couleur",
+    androidColorNoTip: "S’affiche en monochrome sous Android au lieu de la couleur",
+    footerText: "Police Naiwa est réservée à un usage personnel non commercial",
+    toastDownloading: label => `Téléchargement : ${label}`,
+    toastAudioRetry: "Lecture audio impossible, réessayez",
+    toastEmptyExport: "Saisissez d’abord du texte",
+    toastNoGlyphsExport: "Aucun caractère exportable",
+    toastExportColor: "Image couleur exportée",
+    toastExportMono: "Image monochrome exportée"
+  },
+  de: {
+    htmlLang: "de",
+    nativeName: "Deutsch",
+    title: "Naiwa Schrift",
+    wordmarkAria: "Naiwa Schrift",
+    mascotAria: "Maskottchen antippen",
+    mascotAlt: "Naiwa",
+    githubAria: "GitHub Repository öffnen",
+    githubTooltip: "Quellcode ansehen",
+    langMenuAria: "Sprache wählen",
+    musicLabel: "Musik",
+    musicPlay: "Musik abspielen",
+    musicMute: "Musik stummschalten",
+    playgroundAria: "Schriftvorschau",
+    settingsBtn: "Optionen",
+    settingsAria: "Darstellungsoptionen",
+    modeAria: "Schriftvariante",
+    modeColor: "Farbe",
+    modeMono: "Einfarbig",
+    bgAria: "Hintergrund",
+    bgDark: "Dunkel",
+    bgCream: "Creme",
+    bgLight: "Hell",
+    bgChecker: "Transparent",
+    animAria: "Bewegung",
+    animStill: "Ruhig",
+    animShake: "Wackeln",
+    sizeLabel: "Größe",
+    gapLabel: "Abstand",
+    colorLabel: "Farbe",
+    downloadBtn: "Download",
+    downloadMenuAria: "Variante wählen",
+    dlColorLabel: "Farbe",
+    dlMonoLabel: "Einfarbig",
+    exportBtn: "Exportieren",
+    editorAria: "Vorschautext",
+    editorPlaceholder: "Text eingeben…",
+    randomBtn: "Zufallstext",
+    randomTip: "Zufälliges Beispiel einfügen",
+    fallbackPrefix: "Nicht enthalten: ",
+    compatHeading: "Kompatibilität",
+    compatColEdition: "Variante",
+    compatColSystem: "System",
+    compatColColor: "Farbe",
+    compatColMono: "Einfarbig",
+    compatYes: "Kompatibel",
+    compatNo: "Inkompatibel",
+    winVersionTip: "Windows 10 und Windows 11",
+    winColorNoTip: "Wird unter Windows einfarbig statt farbig dargestellt",
+    androidColorNoTip: "Wird unter Android einfarbig statt farbig dargestellt",
+    footerText: "Naiwa Schrift ist nur für den privaten, nicht kommerziellen Gebrauch",
+    toastDownloading: label => `${label} wird geladen`,
+    toastAudioRetry: "Ton konnte nicht abgespielt werden",
+    toastEmptyExport: "Bitte zuerst Text eingeben",
+    toastNoGlyphsExport: "Aktuelle Zeichen lassen sich nicht exportieren",
+    toastExportColor: "Farbbild exportiert",
+    toastExportMono: "Einfarbiges Bild exportiert"
+  },
   es: {
     htmlLang: "es",
     nativeName: "Español",
@@ -333,7 +464,7 @@ const I18N = {
     downloadMenuAria: "Elegir versión de fuente",
     dlColorLabel: "Color",
     dlMonoLabel: "Monocromo",
-    exportBtn: "Exportar imagen",
+    exportBtn: "Exportar",
     editorAria: "Editor de vista previa",
     editorPlaceholder: "Escribe aquí…",
     randomBtn: "Texto aleatorio",
@@ -356,6 +487,238 @@ const I18N = {
     toastNoGlyphsExport: "Los caracteres actuales no se pueden exportar",
     toastExportColor: "Imagen en color exportada",
     toastExportMono: "Imagen monocroma exportada"
+  },
+  pt: {
+    htmlLang: "pt",
+    nativeName: "Português",
+    title: "Fonte Naiwa",
+    wordmarkAria: "Fonte Naiwa",
+    mascotAria: "Tocar mascote",
+    mascotAlt: "Naiwa",
+    githubAria: "Abrir repositório no GitHub",
+    githubTooltip: "Ver código",
+    langMenuAria: "Escolher idioma",
+    musicLabel: "Música",
+    musicPlay: "Tocar música",
+    musicMute: "Silenciar música",
+    playgroundAria: "Prévia da fonte",
+    settingsBtn: "Ajustes",
+    settingsAria: "Ajustes de estilo",
+    modeAria: "Versão da fonte",
+    modeColor: "Cor",
+    modeMono: "Monocromo",
+    bgAria: "Fundo do quadro",
+    bgDark: "Escuro",
+    bgCream: "Creme",
+    bgLight: "Claro",
+    bgChecker: "Transparente",
+    animAria: "Movimento",
+    animStill: "Fixo",
+    animShake: "Tremer",
+    sizeLabel: "Tamanho",
+    gapLabel: "Espaço",
+    colorLabel: "Cor",
+    downloadBtn: "Baixar",
+    downloadMenuAria: "Escolher versão da fonte",
+    dlColorLabel: "Cor",
+    dlMonoLabel: "Monocromo",
+    exportBtn: "Exportar",
+    editorAria: "Editor de prévia",
+    editorPlaceholder: "Digite aqui…",
+    randomBtn: "Texto aleatório",
+    randomTip: "Inserir exemplo aleatório",
+    fallbackPrefix: "Não suportado: ",
+    compatHeading: "Compatibilidade",
+    compatColEdition: "Versão",
+    compatColSystem: "Sistema",
+    compatColColor: "Cor",
+    compatColMono: "Monocromo",
+    compatYes: "Compatível",
+    compatNo: "Incompatível",
+    winVersionTip: "Windows 10 e Windows 11",
+    winColorNoTip: "No Windows é exibida em monocromo em vez de cor",
+    androidColorNoTip: "No Android é exibida em monocromo em vez de cor",
+    footerText: "Fonte Naiwa é apenas para uso pessoal não comercial",
+    toastDownloading: label => `Baixando ${label}`,
+    toastAudioRetry: "Não foi possível tocar o áudio, tente novamente",
+    toastEmptyExport: "Digite algum texto primeiro",
+    toastNoGlyphsExport: "Os caracteres atuais não podem ser exportados",
+    toastExportColor: "Imagem colorida exportada",
+    toastExportMono: "Imagem monocroma exportada"
+  },
+  it: {
+    htmlLang: "it",
+    nativeName: "Italiano",
+    title: "Carattere Naiwa",
+    wordmarkAria: "Carattere Naiwa",
+    mascotAria: "Tocca la mascotte",
+    mascotAlt: "Naiwa",
+    githubAria: "Apri repository GitHub",
+    githubTooltip: "Vedi codice",
+    langMenuAria: "Scegli lingua",
+    musicLabel: "Musica",
+    musicPlay: "Avvia musica",
+    musicMute: "Disattiva musica",
+    playgroundAria: "Anteprima carattere",
+    settingsBtn: "Opzioni",
+    settingsAria: "Opzioni di stile",
+    modeAria: "Versione carattere",
+    modeColor: "Colore",
+    modeMono: "Monocromo",
+    bgAria: "Sfondo",
+    bgDark: "Scuro",
+    bgCream: "Crema",
+    bgLight: "Chiaro",
+    bgChecker: "Trasparente",
+    animAria: "Movimento",
+    animStill: "Fermo",
+    animShake: "Trema",
+    sizeLabel: "Misura",
+    gapLabel: "Spazio",
+    colorLabel: "Colore",
+    downloadBtn: "Scarica",
+    downloadMenuAria: "Scegli versione",
+    dlColorLabel: "Colore",
+    dlMonoLabel: "Monocromo",
+    exportBtn: "Esporta",
+    editorAria: "Area di anteprima",
+    editorPlaceholder: "Scrivi qui…",
+    randomBtn: "Testo casuale",
+    randomTip: "Inserisci un esempio casuale",
+    fallbackPrefix: "Non supportati: ",
+    compatHeading: "Compatibilità",
+    compatColEdition: "Versione",
+    compatColSystem: "Sistema",
+    compatColColor: "Colore",
+    compatColMono: "Monocromo",
+    compatYes: "Compatibile",
+    compatNo: "Incompatibile",
+    winVersionTip: "Windows 10 e Windows 11",
+    winColorNoTip: "Su Windows viene mostrato in monocromo invece che a colori",
+    androidColorNoTip: "Su Android viene mostrato in monocromo invece che a colori",
+    footerText: "Carattere Naiwa è solo per uso personale non commerciale",
+    toastDownloading: label => `Scaricamento: ${label}`,
+    toastAudioRetry: "Impossibile riprodurre l’audio, riprova",
+    toastEmptyExport: "Inserisci prima del testo",
+    toastNoGlyphsExport: "Nessun carattere esportabile",
+    toastExportColor: "Immagine a colori esportata",
+    toastExportMono: "Immagine monocroma esportata"
+  },
+  ru: {
+    htmlLang: "ru",
+    nativeName: "Русский",
+    title: "Шрифт Найва",
+    wordmarkAria: "Шрифт Найва",
+    mascotAria: "Нажать на маскота",
+    mascotAlt: "Найва",
+    githubAria: "Открыть репозиторий GitHub",
+    githubTooltip: "Исходный код",
+    langMenuAria: "Выбрать язык",
+    musicLabel: "Музыка",
+    musicPlay: "Включить музыку",
+    musicMute: "Выключить музыку",
+    playgroundAria: "Просмотр шрифта",
+    settingsBtn: "Настройки",
+    settingsAria: "Настройки вида",
+    modeAria: "Версия шрифта",
+    modeColor: "Цвет",
+    modeMono: "Монохром",
+    bgAria: "Фон холста",
+    bgDark: "Тёмный",
+    bgCream: "Крем",
+    bgLight: "Светлый",
+    bgChecker: "Прозрачный",
+    animAria: "Движение",
+    animStill: "Статика",
+    animShake: "Тряска",
+    sizeLabel: "Размер",
+    gapLabel: "Отступ",
+    colorLabel: "Цвет",
+    downloadBtn: "Скачать",
+    downloadMenuAria: "Выбрать версию",
+    dlColorLabel: "Цвет",
+    dlMonoLabel: "Монохром",
+    exportBtn: "Экспорт",
+    editorAria: "Поле ввода текста",
+    editorPlaceholder: "Введите текст…",
+    randomBtn: "Случайный текст",
+    randomTip: "Вставить случайный пример",
+    fallbackPrefix: "Нет в шрифте: ",
+    compatHeading: "Совместимость",
+    compatColEdition: "Версия",
+    compatColSystem: "Система",
+    compatColColor: "Цвет",
+    compatColMono: "Монохром",
+    compatYes: "Работает",
+    compatNo: "Не работает",
+    winVersionTip: "Windows 10 и Windows 11",
+    winColorNoTip: "В Windows отображается в монохромном виде вместо цветного",
+    androidColorNoTip: "В Android отображается в монохромном виде вместо цветного",
+    footerText: "Шрифт Найва предназначен только для личного некоммерческого использования",
+    toastDownloading: label => `Загрузка: ${label}`,
+    toastAudioRetry: "Не удалось воспроизвести звук",
+    toastEmptyExport: "Сначала введите текст",
+    toastNoGlyphsExport: "Нет символов для экспорта",
+    toastExportColor: "Цветное изображение сохранено",
+    toastExportMono: "Монохромное изображение сохранено"
+  },
+  vi: {
+    htmlLang: "vi",
+    nativeName: "Tiếng Việt",
+    title: "Phông chữ Naiwa",
+    wordmarkAria: "Phông chữ Naiwa",
+    mascotAria: "Chạm linh vật",
+    mascotAlt: "Naiwa",
+    githubAria: "Mở kho lưu trữ GitHub",
+    githubTooltip: "Xem mã nguồn",
+    langMenuAria: "Chọn ngôn ngữ",
+    musicLabel: "Nhạc",
+    musicPlay: "Bật nhạc",
+    musicMute: "Tắt nhạc",
+    playgroundAria: "Xem trước phông chữ",
+    settingsBtn: "Cài đặt",
+    settingsAria: "Cài đặt hiển thị",
+    modeAria: "Phiên bản phông",
+    modeColor: "Bản màu",
+    modeMono: "Đơn sắc",
+    bgAria: "Màu nền",
+    bgDark: "Nâu đậm",
+    bgCream: "Kem ấm",
+    bgLight: "Xám nhạt",
+    bgChecker: "Trong suốt",
+    animAria: "Hiệu ứng",
+    animStill: "Tĩnh",
+    animShake: "Rung",
+    sizeLabel: "Cỡ chữ",
+    gapLabel: "Giãn chữ",
+    colorLabel: "Màu",
+    downloadBtn: "Tải về",
+    downloadMenuAria: "Chọn phiên bản tải về",
+    dlColorLabel: "Bản màu",
+    dlMonoLabel: "Đơn sắc",
+    exportBtn: "Xuất ảnh",
+    editorAria: "Ô nhập xem trước",
+    editorPlaceholder: "Nhập chữ tại đây…",
+    randomBtn: "Chữ ngẫu nhiên",
+    randomTip: "Chèn câu mẫu ngẫu nhiên",
+    fallbackPrefix: "Chưa hỗ trợ: ",
+    compatHeading: "Tương thích",
+    compatColEdition: "Phiên bản",
+    compatColSystem: "Hệ thống",
+    compatColColor: "Bản màu",
+    compatColMono: "Đơn sắc",
+    compatYes: "Hỗ trợ",
+    compatNo: "Không hỗ trợ",
+    winVersionTip: "Windows 10 và Windows 11",
+    winColorNoTip: "Trên Windows sẽ tự động hiển thị dạng đơn sắc thay vì màu",
+    androidColorNoTip: "Trên Android sẽ tự động hiển thị dạng đơn sắc thay vì màu",
+    footerText: "Phông chữ Naiwa chỉ dành cho mục đích cá nhân phi thương mại",
+    toastDownloading: label => `Đang tải ${label}`,
+    toastAudioRetry: "Không thể phát âm thanh, vui lòng thử lại",
+    toastEmptyExport: "Hãy nhập chữ trước khi xuất",
+    toastNoGlyphsExport: "Không có ký tự nào hỗ trợ xuất ảnh",
+    toastExportColor: "Đã xuất ảnh bản màu",
+    toastExportMono: "Đã xuất ảnh đơn sắc"
   }
 };
 
@@ -466,7 +829,7 @@ function showToast(msg) {
 }
 
 // ---------------------------------------------------------------------------
-// 6-language detection, dropdown menu & localization
+// 12-language detection, dropdown menu & localization
 // ---------------------------------------------------------------------------
 
 function normalizeLangTag(raw) {
@@ -482,9 +845,68 @@ function normalizeLangTag(raw) {
   if (tag.startsWith("zh")) return "zh-CN";
   if (tag === "ja" || tag.startsWith("ja-")) return "ja";
   if (tag === "ko" || tag.startsWith("ko-")) return "ko";
+  if (tag === "fr" || tag.startsWith("fr-")) return "fr";
+  if (tag === "de" || tag.startsWith("de-")) return "de";
   if (tag === "es" || tag.startsWith("es-")) return "es";
+  if (tag === "pt" || tag.startsWith("pt-")) return "pt";
+  if (tag === "it" || tag.startsWith("it-")) return "it";
+  if (tag === "ru" || tag.startsWith("ru-")) return "ru";
+  if (tag === "vi" || tag.startsWith("vi-")) return "vi";
   if (tag === "en" || tag.startsWith("en-")) return "en";
   return null;
+}
+
+function buildLangMenu() {
+  langPopover.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  for (const code of LANG_LIST) {
+    const dict = I18N[code];
+    if (!dict) continue;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "menu-row lang-row";
+    btn.setAttribute("role", "menuitemradio");
+    btn.setAttribute("aria-checked", code === state.lang ? "true" : "false");
+    btn.dataset.lang = code;
+
+    const text = document.createElement("span");
+    text.className = "menu-row-text";
+    text.textContent = dict.nativeName;
+
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "ico lang-check");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "2.2");
+    path.setAttribute("stroke-linecap", "round");
+    path.setAttribute("stroke-linejoin", "round");
+    path.setAttribute("d", "M5 13l4 4L19 7");
+    svg.appendChild(path);
+
+    btn.appendChild(text);
+    btn.appendChild(svg);
+    btn.addEventListener("click", () => {
+      const nextLang = normalizeLangTag(btn.dataset.lang);
+      if (nextLang && nextLang !== state.lang) {
+        state.lang = nextLang;
+        langInUrl = true;
+        saveLangPreference(state.lang);
+        applyLanguageUI();
+        syncStateToUrl();
+      } else if (nextLang) {
+        langInUrl = true;
+        saveLangPreference(state.lang);
+        syncStateToUrl();
+      }
+      setLangMenuOpen(false);
+    });
+    frag.appendChild(btn);
+  }
+  langPopover.appendChild(frag);
 }
 
 function detectSystemLang() {
@@ -1086,24 +1508,6 @@ langBtn.addEventListener("click", e => {
   setLangMenuOpen(nextOpen);
 });
 
-langPopover.querySelectorAll(".lang-row").forEach(row => {
-  row.addEventListener("click", () => {
-    const nextLang = normalizeLangTag(row.dataset.lang);
-    if (nextLang && nextLang !== state.lang) {
-      state.lang = nextLang;
-      langInUrl = true;
-      saveLangPreference(state.lang);
-      applyLanguageUI();
-      syncStateToUrl();
-    } else if (nextLang) {
-      langInUrl = true;
-      saveLangPreference(state.lang);
-      syncStateToUrl();
-    }
-    setLangMenuOpen(false);
-  });
-});
-
 downloadBtn.addEventListener("click", e => {
   e.stopPropagation();
   const nextOpen = downloadPopover.hidden;
@@ -1410,6 +1814,7 @@ exportPngBtn.addEventListener("click", async () => {
 
 hydrateWordmark();
 readStateFromUrl();
+buildLangMenu();
 applyStateToControls();
 prevMode = state.mode;
 render3DFromText(INIT_TEXT);

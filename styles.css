@@ -83,11 +83,19 @@ textarea {
 .ico-chevron {
   width: 14px;
   height: 14px;
-  transition: transform 0.15s ease;
+  transition: transform 0.16s ease;
 }
 
 button[aria-expanded="true"] .ico-chevron {
   transform: rotate(180deg);
+}
+
+.settings-btn .ico-chevron {
+  transform: rotate(-90deg);
+}
+
+.settings-btn[aria-expanded="true"] .ico-chevron {
+  transform: rotate(90deg);
 }
 
 /* Header */
@@ -416,6 +424,11 @@ button[aria-expanded="true"] .ico-chevron {
   gap: 4px;
 }
 
+.lang-popover {
+  max-height: min(440px, calc(100vh - 96px));
+  overflow-y: auto;
+}
+
 .menu-row {
   display: flex;
   align-items: center;
@@ -423,6 +436,7 @@ button[aria-expanded="true"] .ico-chevron {
   gap: 12px;
   width: 100%;
   height: 36px;
+  flex-shrink: 0;
   padding: 0 11px;
   border: none;
   border-radius: var(--radius-sm);
@@ -916,19 +930,27 @@ button[aria-expanded="true"][data-tooltip]::after {
   .header-actions .btn-secondary {
     padding: 0 7px;
     gap: 3px;
-    font-size: 12.5px;
+    font-size: 12px;
   }
 
   .header-actions .ico,
   .controls-bar .ico {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
   }
 
   .header-actions .ico-chevron,
   .controls-bar .ico-chevron {
-    width: 12px;
-    height: 12px;
+    width: 11px;
+    height: 11px;
+  }
+
+  .settings-btn .ico-chevron {
+    transform: rotate(0deg);
+  }
+
+  .settings-btn[aria-expanded="true"] .ico-chevron {
+    transform: rotate(180deg);
   }
 
   .main-stack {
@@ -961,7 +983,7 @@ button[aria-expanded="true"][data-tooltip]::after {
     padding-left: 5px;
     padding-right: 5px;
     gap: 3px;
-    font-size: 12.5px;
+    font-size: 12px;
   }
 
   .controls-panel {
